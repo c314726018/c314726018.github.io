@@ -120,15 +120,73 @@ def _clean_floats(seq):
     return out
 
 
+def _items_to_pool(prev):
+    """把一份 data.json 的 items 转成 {symbol: item} 兜底池,只收有有效 last 的合约。"""
+    pool = {}
+    for x in (prev.get("items") or []):
+        if x.get("symbol") and isinstance(x.get("last"), (int, float)) and x.get("last") > 0:
+            pool[x["symbol"]] = x
+    return pool
+
+
+def _load_prev_items():
+    """读兜底池:本地 CACHE 优先,服务器线上 data.json 补充(双源,取并集)。
+    理由:本地缓存可能陈旧不全(如只剩 7 个合约),而服务器线上是完整权威数据;
+    任一来源不可用不影响另一来源,读不到就返回已收集到的,绝不编造数据。
+    """
+    pool = {}
+    # 来源1:本地上一轮 data.json
+    try:
+        with open(CACHE, encoding="utf-8") as f:
+            pool = _items_to_pool(json.load(f))
+    except Exception:
+        pass
+    # 来源2:服务器线上 data.json(补本地缺失的合约)
+    try:
+        url = "http://82.156.213.143:8080/data.json?t=" + str(int(time.time()))
+        online = _get_json(url, timeout=8)
+        for sym, item in _items_to_pool(online).items():
+            pool.setdefault(sym, item)   # 本地已有则优先,线上补缺
+    except Exception as e:
+        print(f"[warn] 线上兜底池读取失败(不影响本地缓存兜底): {str(e)[:80]}", file=sys.stderr)
+    return pool
+
+
+def _stale_entry(label, sym, unit, prev):
+    """上一轮合约值升级为本轮占位条目:保留全部历史字段,打 stale 标记。
+    页面照常渲染,但前端/巡检可识别这是沿用值而非本轮实时报价。
+    """
+    e = dict(prev)  # 浅拷贝,避免改动缓存原对象
+    e["label"] = label
+    e["symbol"] = sym
+    e["unit"] = unit
+    e["stale"] = True
+    e["stale_from"] = prev.get("update") or prev.get("time") or prev.get("generated_at") or "上次缓存"
+    e["update"] = (prev.get("update") or "上次缓存") + "（沿用，非本轮）"
+    return e
+
+
 def fetch_sge_all():
     results = []
     by_symbol = {}
     primary = None
+    prev_pool = _load_prev_items()   # 缓存兜底池
+    stale_used = []
     for label, sym, unit in SYMBOLS:
         try:
             d = _fetch_sge(sym)
             series = _clean_floats(d.get("data"))
             if not series:
+                # 上游返回空(非交易时段/无成交):沿用上轮有效值,不再丢弃合约
+                if sym in prev_pool:
+                    entry = _stale_entry(label, sym, unit, prev_pool[sym])
+                    results.append(entry)
+                    by_symbol[sym] = entry
+                    stale_used.append(sym)
+                    print(f"[warn] SGE {sym} 本轮无报价，沿用上次值（{entry['last']}）", file=sys.stderr)
+                else:
+                    print(f"[warn] SGE {sym} 本轮无报价且无历史缓存，跳过", file=sys.stderr)
+                time.sleep(1.2)
                 continue
             entry = {
                 "label": label, "symbol": sym, "unit": unit,
@@ -145,8 +203,18 @@ def fetch_sge_all():
                 primary = {"times": d.get("times") or [], "series": series,
                            "update": entry["update"], "symbol": sym}
         except Exception as e:
-            print(f"[warn] SGE {sym} 抓取失败: {e}", file=sys.stderr)
+            # 网络/解析异常:同样沿用上轮有效值
+            if sym in prev_pool:
+                entry = _stale_entry(label, sym, unit, prev_pool[sym])
+                results.append(entry)
+                by_symbol[sym] = entry
+                stale_used.append(sym)
+                print(f"[warn] SGE {sym} 抓取失败({e})，沿用上次值（{entry['last']}）", file=sys.stderr)
+            else:
+                print(f"[warn] SGE {sym} 抓取失败且无历史缓存: {e}", file=sys.stderr)
         time.sleep(1.2)
+    if stale_used:
+        print(f"[info] 沿用缓存合约: {', '.join(stale_used)}（{len(stale_used)} 个）", file=sys.stderr)
     return results, primary, by_symbol
 
 
@@ -689,7 +757,8 @@ def main():
     payload = {
         "generated_at": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S"),
         "source": "上海黄金交易所 (SGE) · 国际现货贵金属 · 美元兑人民币 · 新浪财经 · 华尔街见闻",
-        "live": len([1 for _ in items]),
+        "live": sum(1 for x in items if not x.get("stale")),   # 本轮真实抓取数(沿用的缓存值不计)
+        "stale_symbols": [x.get("symbol") for x in items if x.get("stale")],  # 沿用缓存的合约清单,便于巡检识别
         "items": items,
         "primary": primary,
         "intl": intl,

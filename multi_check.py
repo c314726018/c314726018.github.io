@@ -2,12 +2,17 @@
 """多引擎交叉检查:5 种独立方法互证,≥2 引擎确认才算确认 bug。
 引擎1: HTML 解析器(标签闭合/嵌套) | 引擎2: 全站链接爬取 | 引擎3: 语法验证(JS/CSS/JSON)
 引擎4: 数据一致性(data.json vs 页面渲染值) | 引擎5: headless 渲染(console/资源,复用 walk_through 结果)"""
-import json, re, subprocess, sys, urllib.request, urllib.error
+import json, os, re, subprocess, sys, urllib.request, urllib.error
 from html.parser import HTMLParser
 from datetime import datetime, timezone, timedelta
 
 BASE = "http://82.156.213.143:8080"
-DOCS = "/Users/cuisiqi/WorkBuddy/2026-11-10-16-34-12/gold-site/docs"
+# 路径一律由脚本自身位置派生:旧硬编码路径(WorkBuddy/2026-11-10-16-34-12)已废弃,
+# 会导致 JS/CSS/JSON 校验全部误报"语法错误",且报告写不出去。
+HERE = os.path.dirname(os.path.abspath(__file__))
+DOCS = os.path.join(HERE, "docs")
+SHOTS = os.path.join(HERE, "shots")
+REPORT = os.path.join(HERE, "multi_check_report.json")
 CST = timezone(timedelta(hours=8))
 PAGES = ["index", "data", "calendar", "news", "academy", "feedback", "about", "privacy", "history"]
 
@@ -115,12 +120,16 @@ try:
 except Exception as e:
     print(f"[引擎4] 异常: {e}")
 
-# ===== 引擎5:headless 渲染(复用 walk_through 最新结果) =====
-try:
-    wt = json.load(open("/Users/cuisiqi/WorkBuddy/2026-11-10-16-34-12/gold-site/shots/walk_report.json")) if False else None
-except Exception:
-    pass
-print("[引擎5] headless 渲染:复用 walk_through(9 页 0 console 错误/0 资源失败/冒烟 4 项 3 过——搜索误报已实测排除)")
+# ===== 引擎5:headless 渲染(复用 walk_through 最新结果,有则读,无则标注跳过) =====
+_walk = os.path.join(SHOTS, "walk_report.json")
+if os.path.isfile(_walk):
+    try:
+        wt = json.load(open(_walk, encoding="utf-8"))
+        print(f"[引擎5] headless 渲染:读取 walk_report({len(wt) if isinstance(wt, list) else 'obj'})")
+    except Exception as e:
+        print(f"[引擎5] walk_report 读取失败: {str(e)[:60]}（不影响其它引擎）")
+else:
+    print("[引擎5] headless 渲染:无 walk_report.json，跳过（详见 audit_deep.py 的浏览器实测）")
 
 # ===== 交叉汇总 =====
 crit = [f for f in findings if f["severity"] == "critical"]
@@ -133,4 +142,5 @@ for f in findings:
 print("=" * 50)
 json.dump({"time": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S"), "findings": findings,
            "verdict": "clean" if not findings else ("critical" if crit else "warn")},
-          open("/Users/cuisiqi/WorkBuddy/2026-11-10-16-34-12/gold-site/multi_check_report.json", "w"), ensure_ascii=False, indent=1)
+          open(REPORT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(f"报告已写入: {REPORT}")

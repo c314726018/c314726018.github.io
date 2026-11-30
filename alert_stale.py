@@ -23,8 +23,41 @@ THRESHOLD_MIN = 45          # 超过 45 分钟判定断链
 COOLDOWN_MIN = 240          # 同一故障 4 小时内只告警一次
 SKILL_DIR = "/Users/cuisiqi/.workbuddy/skills/qq-email"
 CRED_FILE = os.path.join(SKILL_DIR, ".local_creds")   # 邮箱凭证:本地不入库
-# launchd 环境 PATH 很干净,必须用绝对路径找 node
-NODE = "/Users/cuisiqi/.workbuddy/binaries/node/versions/22.22.2-6/bin/node"
+
+
+def _find_bin(name, versioned_dir, fallback):
+    """动态查找可执行文件:优先 workbuddy 版本化目录下的最新版本,再退回系统 PATH。
+    launchd 环境 PATH 很干净,不能只靠 shutil.which;版本升级后硬编码路径会失效,
+    因此每次运行按 glob 取最新版本号目录,避免再次写死 22.22.2 这类具体版本。
+    """
+    try:
+        import glob
+        candidates = sorted(glob.glob(versioned_dir), reverse=True)
+        for d in candidates:
+            p = os.path.join(d, "bin", name)
+            if os.path.isfile(p) and os.access(p, os.X_OK):
+                return p
+    except Exception:
+        pass
+    # 版本目录没找到 → 系统 PATH(兼容 launchd 注入了 PATH 的情况)
+    import shutil
+    p = shutil.which(name)
+    if p:
+        return p
+    # 最后兜底:旧硬编码值,存在才用(便于回溯)
+    return fallback if os.path.isfile(fallback) else name
+
+
+NODE = _find_bin(
+    "node",
+    os.path.expanduser("~/.workbuddy/binaries/node/versions/*"),
+    "/Users/cuisiqi/.workbuddy/binaries/node/versions/22.22.2-6/bin/node",
+)
+PY3 = _find_bin(
+    "python3",
+    os.path.expanduser("~/.workbuddy/binaries/python/versions/*"),
+    "/Users/cuisiqi/.workbuddy/binaries/python/versions/3.13.12/bin/python3",
+)
 
 
 def _mail_creds():
@@ -86,11 +119,10 @@ def try_auto_fix():
     成功判定:action=restart 且 verified=true(已重启并确认新run),或 cooldown(4小时内已修过)。
     """
     fixer = os.path.join(HERE, "auto_fix_stale.py")
-    PY = "/Users/cuisiqi/.workbuddy/binaries/python/versions/3.13.12/bin/python3"
     if not os.path.exists(fixer):
         return False, "auto_fix_stale.py 不存在"
     try:
-        p = subprocess.run([PY, fixer], capture_output=True, text=True, timeout=180)
+        p = subprocess.run([PY3, fixer], capture_output=True, text=True, timeout=180)
         out = p.stdout.strip().splitlines()
         data = json.loads(out[-1]) if out else {}
         action = data.get("action")

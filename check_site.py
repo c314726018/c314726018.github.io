@@ -45,6 +45,10 @@ try:
     items = d.get("items") or []
     kl = d.get("klines") or {}
     check("SGE 合约数", len(items) == 9, f"items={len(items)}(应为 9)", "critical")
+    # 缓存沿用监控:新 fetch.py 在无报价时会沿用上次值保证合约不缺,这里让沿用情况可见
+    stale = d.get("stale_symbols") or [x.get("symbol") for x in items if x.get("stale")]
+    check("SGE 缓存沿用", len(stale) == 0,
+          f"沿用 {len(stale)} 个: {','.join(stale) if stale else '无'}（少量属正常,持续多轮需查上游）")
     check("K线品种", len(kl) >= 18 and all(len(v) >= 200 for v in kl.values()),
           f"品种 {len(kl)},最少根数 {min((len(v) for v in kl.values()), default=0)}")
     check("快讯量", len(d.get("news") or []) >= 100, f"news={len(d.get('news') or [])} 条(7 天累积中,>=100 为达标)")
