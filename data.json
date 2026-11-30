@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 03:53:07",
+  "generated_at": "2026-12-01 03:58:22",
   "source": "上海黄金交易所 (SGE) · 国际现货贵金属 · 美元兑人民币 · 新浪财经 · 华尔街见闻",
   "live": 9,
   "stale_symbols": [],
@@ -15780,49 +15780,49 @@
     "symbol": "Au99.99"
   },
   "intl": {
-    "xau_usd": 3657.55,
+    "xau_usd": 3658.7,
     "usd_cny": 6.6639,
-    "intl_cny_per_g": 783.63,
+    "intl_cny_per_g": 783.88,
     "sge_cny_per_g": 771.0,
-    "premium_pct": -1.61,
+    "premium_pct": -1.64,
     "metals": {
       "gold": {
         "name": "黄金",
         "sge_symbol": "Au99.99",
         "intl_symbol": "XAU/USD",
         "unit": "元/克",
-        "intl_usd": 3657.55,
-        "intl_cny": 783.63,
+        "intl_usd": 3658.7,
+        "intl_cny": 783.88,
         "sge": 771.0,
-        "premium_pct": -1.61
+        "premium_pct": -1.64
       },
       "silver": {
         "name": "白银",
         "sge_symbol": "Ag99.99",
         "intl_symbol": "XAG/USD",
         "unit": "元/千克",
-        "intl_usd": 43.28,
-        "intl_cny": 9273.37,
+        "intl_usd": 43.3,
+        "intl_cny": 9277.02,
         "sge": 10588.0,
-        "premium_pct": 14.18
+        "premium_pct": 14.13
       },
       "platinum": {
         "name": "铂金",
         "sge_symbol": "Pt99.95",
         "intl_symbol": "XPT/USD",
         "unit": "元/克",
-        "intl_usd": 1293.2,
-        "intl_cny": 277.07,
+        "intl_usd": 1294.85,
+        "intl_cny": 277.42,
         "sge": 329.35,
-        "premium_pct": 18.87
+        "premium_pct": 18.72
       },
       "palladium": {
         "name": "钯金",
         "sge_symbol": "Pd99.95",
         "intl_symbol": "XPD/USD",
         "unit": "元/克",
-        "intl_usd": 884.0,
-        "intl_cny": 189.4,
+        "intl_usd": 884.25,
+        "intl_cny": 189.45,
         "sge": null,
         "premium_pct": null
       }
@@ -15876,7 +15876,7 @@
       "name": "WTI原油",
       "symbol": "CL",
       "unit": "美元/桶",
-      "last": 82.528,
+      "last": 82.538,
       "open": 83.45,
       "high": 84.85,
       "low": 82.28,
@@ -18208,8 +18208,8 @@
   ],
   "daily_report": {
     "date": "2026-12-01",
-    "generated_at": "2026-12-01 03:53",
-    "body": "【行情回顾】\n- Au99.99 报 771.0 元/克(—0.00%),今开 784.93,最高 786.0,最低 773.0\n- 国际现货黄金 3657.55 美元/盎司;USD/CNY 6.6639;折算约 783.6 元/克\n\n【技术面】\n- 沪金主力 RSI(14)=23.7,超卖区(<30),关注反弹机会\n- MA5=775.4 / MA20=825.5,价格跌破 MA20\n\n【资金与溢价】\n- 国内溢价 -1.61%(境内贴水)\n- 金油比 40.4(1 盎司黄金可兑布伦特桶数)\n\n【明日关注】\n- 关注美联储官员表态与美债收益率;议息日前后波动放大\n- 夜盘 20:00 开盘,注意伦敦金隔夜动向"
+    "generated_at": "2026-12-01 03:58",
+    "body": "【行情回顾】\n- Au99.99 报 771.0 元/克(—0.00%),今开 784.93,最高 786.0,最低 773.0\n- 国际现货黄金 3658.7 美元/盎司;USD/CNY 6.6639;折算约 783.9 元/克\n\n【技术面】\n- 沪金主力 RSI(14)=23.7,超卖区(<30),关注反弹机会\n- MA5=775.4 / MA20=825.5,价格跌破 MA20\n\n【资金与溢价】\n- 国内溢价 -1.64%(境内贴水)\n- 金油比 40.4(1 盎司黄金可兑布伦特桶数)\n\n【明日关注】\n- 关注美联储官员表态与美债收益率;议息日前后波动放大\n- 夜盘 20:00 开盘,注意伦敦金隔夜动向"
   },
   "brands_real": {
     "brands": [
@@ -18542,7 +18542,7 @@
       {
         "code": "hf_XAU",
         "name": "伦敦金",
-        "last": 3631.8,
+        "last": 3631.85,
         "prev": 3654.15,
         "open": 3654.39,
         "high": 3704.27,
@@ -18553,7 +18553,7 @@
       {
         "code": "hf_XAG",
         "name": "伦敦银",
-        "last": 43.05,
+        "last": 43.06,
         "prev": 43.72,
         "open": 43.76,
         "high": 44.97,
@@ -18564,7 +18564,7 @@
       {
         "code": "hf_GC",
         "name": "COMEX黄金",
-        "last": 3656.167,
+        "last": 3655.76,
         "prev": 3668.5,
         "open": 3684.1,
         "high": 3731.3,
@@ -18575,7 +18575,7 @@
       {
         "code": "hf_SI",
         "name": "COMEX白银",
-        "last": 43.256,
+        "last": 43.264,
         "prev": 43.702,
         "open": 44.07,
         "high": 45.23,
@@ -18597,7 +18597,7 @@
       {
         "code": "hf_CL",
         "name": "WTI原油",
-        "last": 82.528,
+        "last": 82.538,
         "prev": 83.08,
         "open": 83.45,
         "high": 84.85,
@@ -18609,7 +18609,7 @@
     "dxy": {
       "code": "DINIW",
       "name": "美元指数",
-      "last": 104.3803,
+      "last": 104.3991,
       "prev": 104.0401,
       "open": 103.9618,
       "high": 104.5945,
