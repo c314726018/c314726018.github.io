@@ -1,5 +1,12 @@
 [
  {
+  "title": "OpenAI：已修复Chat和Dots相关问题",
+  "text": "OpenAI：已修复Chat和Dots相关问题。",
+  "time": "2026-12-01 19:13",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3208890"
+ },
+ {
   "title": "美国众议院投票，推进能源基础设施许可法案",
   "text": "美国众议院投票，推进能源基础设施许可法案。",
   "time": "2026-12-01 19:12",
@@ -285,6 +292,13 @@
   "time": "2026-12-01 17:20",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3208842"
+ },
+ {
+  "title": "谷歌公司：推出全新开放模型CellGemma，这是一款用于预测细胞反应的开放模型",
+  "text": "谷歌公司：推出全新开放模型CellGemma，这是一款用于预测细胞反应的开放模型。\n\nCellGemma模型以Apache 2.0开源许可证发布，供科学界使用。",
+  "time": "2026-12-01 17:15",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3208840"
  },
  {
   "title": "谷歌公司：推出全新开放模型CellGemma",
@@ -2084,19 +2098,5 @@
   "time": "2026-12-01 08:50",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3208488"
- },
- {
-  "title": "拉加德势将于周五被任命为世界经济论坛负责人",
-  "text": "拉加德势将于周五被任命为世界经济论坛负责人。（彭博）",
-  "time": "2026-12-01 08:49",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3208487"
- },
- {
-  "title": "消息人士称SpaceX被踢出“金穹”天基拦截器项目",
-  "text": "美国方面11月30日消息称，美国太空探索技术公司（SpaceX）在美国“金穹”导弹防御系统计划的天基导弹拦截器项目中被淘汰，原因是其在该项目首个“里程碑”测试阶段“表现不佳”。消息人士披露，该阶段测试内容包括软件、推进系统等子部件的性能。另有两家企业同时被淘汰。不过，SpaceX未被完全踢出“金穹”计划，仍将继续参与其中两套军用卫星网络和相关软件的研发。（央视新闻）",
-  "time": "2026-12-01 08:47",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3208485"
  }
 ]
