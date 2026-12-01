@@ -18,7 +18,14 @@ from datetime import datetime, timedelta, timezone
 CST = timezone(timedelta(hours=8))
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, ".workbuddy", "alert_state.json")
-RAW = "https://raw.githubusercontent.com/c314726018/c314726018.github.io/main/docs/data.json"
+# 多源探测:任一源读到新鲜数据即判定正常。
+# 顺序按国内可达性:服务器(国内IP最稳) -> Pages -> raw(GitHub,易超时)。
+# 单源超时≠断链,只有全部源都读不到、或读到的数据确实超阈值才算断链。
+DATA_SOURCES = [
+    ("服务器", "http://82.156.213.143:8080/data.json"),
+    ("Pages", "https://c314726018.github.io/data.json"),
+    ("raw", "https://raw.githubusercontent.com/c314726018/c314726018.github.io/main/docs/data.json"),
+]
 THRESHOLD_MIN = 45          # 超过 45 分钟判定断链
 COOLDOWN_MIN = 240          # 同一故障 4 小时内只告警一次
 SKILL_DIR = "/Users/cuisiqi/.workbuddy/skills/qq-email"
@@ -87,13 +94,24 @@ def save_state(s):
 
 
 def fetch_generated_at():
-    """从线上 raw 直链取 data.json 的 generated_at 与 HTTP 状态。"""
-    url = RAW + "?t=" + str(int(time.time()))
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        body = r.read().decode("utf-8", "ignore")
-    d = json.loads(body)
-    return d.get("generated_at")
+    """多源读取线上 data.json 的 generated_at。
+    返回 (generated_at, 来源名)。任一源成功即返回,全部失败返回 (None, 失败摘要)。
+    关键:单源(尤其 raw/Pages 走境外)超时是网络抖动,不等于网站断链。
+    """
+    errs = []
+    for name, url in DATA_SOURCES:
+        try:
+            sep = "&" if "?" in url else "?"
+            req = urllib.request.Request(url + sep + "t=" + str(int(time.time())),
+                                         headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                body = r.read().decode("utf-8", "ignore")
+            gen = json.loads(body).get("generated_at")
+            if gen:
+                return gen, name
+        except Exception as e:
+            errs.append(f"{name}:{type(e).__name__}")
+    return None, "全部来源失败(" + ", ".join(errs) + ")"
 
 
 def send_mail(subject, body):
@@ -145,21 +163,21 @@ def main():
     detail = ""
 
     try:
-        gen = fetch_generated_at()
+        gen, src = fetch_generated_at()
         if not gen:
             stale = True
-            detail = "线上 data.json 缺少 generated_at 字段"
+            detail = f"全部数据源均不可用：{src}"
         else:
             t = datetime.strptime(gen, "%Y-%m-%d %H:%M:%S").replace(tzinfo=CST)
             age = (now - t).total_seconds() / 60
-            detail = f"线上数据时间 {gen}，距今 {age:.0f} 分钟（阈值 {THRESHOLD_MIN} 分钟）"
+            detail = f"线上数据时间 {gen}，距今 {age:.0f} 分钟（阈值 {THRESHOLD_MIN} 分钟，来源:{src}）"
             stale = age > THRESHOLD_MIN
             if age < 0:
                 detail += "（注意：数据时间为未来，可能是时区或时钟异常）"
                 stale = True
     except Exception as e:
         stale = True
-        detail = f"读取线上 data.json 失败：{type(e).__name__}: {str(e)[:120]}"
+        detail = f"读取线上 data.json 异常：{type(e).__name__}: {str(e)[:120]}"
 
     print(f"[{now:%Y-%m-%d %H:%M:%S}] {'断链' if stale else '正常'} — {detail}")
 
