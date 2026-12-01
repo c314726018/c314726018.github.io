@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """金衡网每日健康检查:可用性/数据新鲜度/完整性/双轨同步/引擎状态。输出 JSON 报告。"""
 import json
+import os
 import re
 import subprocess
 import sys
@@ -10,7 +11,10 @@ from datetime import datetime, timezone, timedelta
 
 BASE = "http://82.156.213.143:8080"
 GH = "https://c314726018.github.io"
-REPO = "/Users/cuisiqi/WorkBuddy/2026-11-10-16-34-12/gold-site"
+# 唯一权威路径:脚本自身所在目录。旧硬编码的 WorkBuddy 工作副本已废弃,
+# 写死会让 git 同步检查指向不存在的目录,并把错误误报成"网络不可达"。
+REPO = os.path.dirname(os.path.abspath(__file__))
+SSH_KEY = os.path.expanduser("~/.ssh/jinchao_deploy")
 CST = timezone(timedelta(hours=8))
 results = []
 
@@ -99,13 +103,15 @@ try:
         check("git 同步", ahead == "0",
               f"本地领先 {ahead}{'(有未推送的功能修改)' if ahead != '0' else ''} / 落后 {behind}(自续链数据流,正常)")
     else:
-        check("git fetch", False, "网络不可达(不影响线上,仅本地推送通道)")
+        err = (r.stderr or r.stdout or "").strip().splitlines()
+        check("git fetch", False,
+              f"fetch失败(exit={r.returncode}): {err[-1][:100] if err else '无输出'}(不影响线上,仅本地推送通道)")
 except subprocess.TimeoutExpired:
     check("git fetch", False, "超时", "warn")
 
 # 6. 服务器磁盘
 try:
-    r = subprocess.run(["ssh", "-i", f"{REPO}/../.ssh/jinchao_deploy".replace("/../.ssh", "/.ssh").replace(REPO, "/Users/cuisiqi"),
+    r = subprocess.run(["ssh", "-i", SSH_KEY,
                         "-o", "ConnectTimeout=15", "-o", "StrictHostKeyChecking=no",
                         "ubuntu@82.156.213.143", "df -h / | tail -1 | awk '{print $5}'"],
                        capture_output=True, text=True, timeout=30)
