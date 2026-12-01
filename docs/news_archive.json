@@ -126,6 +126,13 @@
   "uri": "https://wallstreetcn.com/livenews/3208677"
  },
  {
+  "title": "DeepSeek开源生产级昇腾推理代码：国产算力换挡提速",
+  "text": "DeepSeek正式开源DeepInfer在华为昇腾平台上的生产级推理代码。本次开源版本系统性地优化了核心算子、通信与内存管理、推理流程与任务调度等。\n\n基于本次已完成的优化，DeepInfer在华为昇腾平台上实现了全球第一梯队的低延迟和经济性，并在生产环境中承接了DeepSeek V4.1Flash的大规模用户流量。",
+  "time": "2026-12-01 12:29",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3208674"
+ },
+ {
   "title": "DeepSeek开源生产级升腾推理代码：国产算力换挡提速",
   "text": "DeepSeek正式开源DeepInfer在华为升腾平台上的生产级推理代码。本次开源版本系统性地优化了核心算子、通信与内存管理、推理流程与任务调度等。\n\n基于本次已完成的优化，DeepInfer在华为升腾平台上实现了全球第一梯队的低延迟和经济性，并在生产环境中承接了DeepSeek V4.1Flash的大规模用户流量。",
   "time": "2026-12-01 12:29",
@@ -2091,12 +2098,5 @@
   "time": "2026-12-01 00:32",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3208256"
- },
- {
-  "title": "澳大利亚10月季调后营建许可环比 -1.1%，预期 -3.3%，前值 5.1%",
-  "text": "澳大利亚10月季调后营建许可环比 -1.1%，预期 -3.3%，前值 5.1%。",
-  "time": "2026-12-01 00:30",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3208255"
  }
 ]
