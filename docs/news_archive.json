@@ -1,7 +1,21 @@
 [
  {
+  "title": "美国职业棒球大联盟（MLB）因未能达成劳资协议，将于12月2日起正式停摆",
+  "text": "美国职业棒球大联盟（MLB）因未能达成劳资协议，将于12月2日起正式停摆。",
+  "time": "2026-12-02 00:06",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3208997"
+ },
+ {
+  "title": "韩国央行：预计12月通胀率在2%中高段区间，核心通胀率将维持在3%左右的高位",
+  "text": "韩国央行：预计12月通胀率在2%中高段区间，核心通胀率将维持在3%左右的高位。",
+  "time": "2026-12-02 00:05",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3208996"
+ },
+ {
   "title": "韩国首尔综指上涨2.1%",
-  "text": "韩国首尔综指上涨2.1%。",
+  "text": "韩国首尔综指上涨2.1%。SK海力士上涨3%。",
   "time": "2026-12-02 00:01",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3208994"
@@ -2084,19 +2098,5 @@
   "time": "2026-12-01 12:32",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3208677"
- },
- {
-  "title": "DeepSeek开源生产级昇腾推理代码：国产算力换挡提速",
-  "text": "DeepSeek正式开源DeepInfer在华为昇腾平台上的生产级推理代码。本次开源版本系统性地优化了核心算子、通信与内存管理、推理流程与任务调度等。\n\n基于本次已完成的优化，DeepInfer在华为昇腾平台上实现了全球第一梯队的低延迟和经济性，并在生产环境中承接了DeepSeek V4.1Flash的大规模用户流量。",
-  "time": "2026-12-01 12:29",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3208674"
- },
- {
-  "title": "DeepSeek开源生产级升腾推理代码：国产算力换挡提速",
-  "text": "DeepSeek正式开源DeepInfer在华为升腾平台上的生产级推理代码。本次开源版本系统性地优化了核心算子、通信与内存管理、推理流程与任务调度等。\n\n基于本次已完成的优化，DeepInfer在华为升腾平台上实现了全球第一梯队的低延迟和经济性，并在生产环境中承接了DeepSeek V4.1Flash的大规模用户流量。",
-  "time": "2026-12-01 12:29",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3208674"
  }
 ]
