@@ -1,5 +1,12 @@
 [
  {
+  "title": "隔夜SHIBOR报1.2650%，下降0.70个基点",
+  "text": "隔夜SHIBOR报1.2650%，下降0.70个基点。\n\n7天SHIBOR报1.2850%，下降1.20个基点。\n\n3个月SHIBOR报1.3930%，下降0.20个基点。",
+  "time": "2026-12-03 03:01",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3209780"
+ },
+ {
   "title": "美国没有邀请IMF和世界银行的负责人参加特朗普的G20领导人峰会",
   "text": "美国没有邀请IMF和世界银行的负责人参加特朗普的G20领导人峰会。",
   "time": "2026-12-03 02:55",
@@ -2091,12 +2098,5 @@
   "time": "2026-12-02 14:07",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3209447"
- },
- {
-  "title": "亚马逊：在Amazon Bedrock中推出Claude托管智能体预览版",
-  "text": "亚马逊：在Amazon Bedrock中推出Claude托管智能体预览版。",
-  "time": "2026-12-02 14:06",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3209469"
  }
 ]
