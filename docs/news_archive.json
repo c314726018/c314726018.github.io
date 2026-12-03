@@ -315,7 +315,7 @@
   "uri": "https://wallstreetcn.com/livenews/3210278"
  },
  {
-  "title": "纳斯达克金龙中国指数收跌1.2%，报5294.43点",
+  "title": "中概指数收跌1.2%，KWEB跌超1.7%，拼多多、腾讯ADR、阿里跌超1%",
   "text": "纳斯达克金龙中国指数收跌1.2%，报5294.43点。\n\nETF中，中概互联网指数ETF（KWEB）收跌1.75%，中国科技指数ETF（CQQQ）收跌1.18%。\n\n德银嘉实沪深300指数ETF（ASHR）收跌0.49%，XtrackersHarvest中证50（ASHS）收跌0.30%，MSCI新兴市场ex中国ETF（EMXC）收涨1.4%。",
   "time": "2026-12-03 21:00",
   "source": "华尔街见闻",
@@ -327,6 +327,13 @@
   "time": "2026-12-03 21:00",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3210275"
+ },
+ {
+  "title": "纳斯达克金龙中国指数收跌1.2%，报5294.43点",
+  "text": "纳斯达克金龙中国指数收跌1.2%，报5294.43点。\n\nETF中，中概互联网指数ETF（KWEB）收跌1.75%，中国科技指数ETF（CQQQ）收跌1.18%。\n\n德银嘉实沪深300指数ETF（ASHR）收跌0.49%，XtrackersHarvest中证50（ASHS）收跌0.30%，MSCI新兴市场ex中国ETF（EMXC）收涨1.4%。",
+  "time": "2026-12-03 21:00",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3210277"
  },
  {
   "title": "纳斯达克金龙中国指数初步收跌1.2%",
@@ -2091,12 +2098,5 @@
   "time": "2026-12-03 10:16",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3209996"
- },
- {
-  "title": "现货白银日内涨幅达4.0%，报46.34美元/盎司",
-  "text": "现货白银日内涨幅达4.0%，报46.34美元/盎司。",
-  "time": "2026-12-03 10:13",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3209994"
  }
 ]
