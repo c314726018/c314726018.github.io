@@ -1392,10 +1392,10 @@ NAV_SECTIONS = [
         ("关键指标", "./data.html#indicators"),
         ("溢价数据", "./data.html#premium"),
         ("汇率一览", "./data.html#fx"),
-        ("历史日线", "./data.html#history"),
-        # 历史走势改为数据中心本页 #trend 板块(用户要求二级导航只滚动不跳转)。
+        # 顺序与 data.html 正文 section 顺序一致(fx→trend→history)，避免导航与页面错位。
         # 独立K线页 history.html 仍保留,入口在 #trend 板块"看完整K线图"按钮与页脚。
         ("历史走势", "./data.html#trend"),
+        ("历史日线", "./data.html#history"),
     ]),
     ("calendar", "财经日历", "./calendar.html", [
         ("经济事件", "./calendar.html#events"),
@@ -1831,7 +1831,9 @@ def trend_svg(data, symbol="AU0", limit=90, w=920, h=240):
                  f'font-size="11" fill="var(--sub)">{gv:,.0f}</text>')
     last_x, last_y = pts[-1]
     first_date, last_date = closes[0][0], closes[-1][0]
-    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="auto" role="img" '
+    # SVG 的 height 属性不接受 "auto"（浏览器报 attribute 解析错误）；
+    # 用 viewBox 保持比例 + width:100%，不写 height，由 CSS 按 viewBox 自动定高。
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" '
             f'aria-label="沪金主力近 {n} 个交易日收盘价走势，由 {first_date} 至 {last_date}">'
             f'{grid}'
             f'<polygon points="{area_pts}" fill="{stroke}" opacity=".08"/>'
@@ -3672,14 +3674,33 @@ def page_news(data):
         top_title = top.get("title") or ""
         top_text = top.get("text") or ""
         if top_title and top_text.startswith(top_title):
-            top_text = top_text[len(top_title):].strip() or top_text
+            _rest = top_text[len(top_title):].strip()
+            # 正文开头与标题重复时剔除标题。但若剔除后只剩标点+括号来源(如"。（彭博）")，
+            # 说明正文就是标题本身——此时不显示正文行，避免出现孤立句号。
+            # 逐字符过滤：括号及其内容、标点、空白全部视为非实质。
+            _core, _depth = [], 0
+            for _c in _rest:
+                if _c in "（([":
+                    _depth += 1
+                    continue
+                if _c in "）)]":
+                    _depth = max(0, _depth - 1)
+                    continue
+                if _depth:
+                    continue
+                if _c in "。（）()[]【】,，、;；:：!！?？·… \t\n":
+                    continue
+                _core.append(_c)
+            top_text = _rest if len(_core) >= 4 else ""
         tag0 = _news_tag(top)
+        # 正文与标题重复时 top_text 为空，不输出 nh-text，避免孤立句号/空行。
+        hero_text = '<div class="nh-text">' + esc(top_text) + '</div>' if top_text else ""
         hero = (
             '<div class="news-hero" data-cat="' + tag0 + '">'
             '<div class="nh-top"><span class="nl-tag t-' + tag0 + '">' + esc(tag0) + '</span>'
             '<span class="nh-time">◷ ' + esc(top.get("time")) + ' · ' + esc(top.get("source")) + '</span></div>'
             '<div class="nh-title">' + esc(top.get("title")) + '</div>'
-            '<div class="nh-text">' + esc(top_text) + '</div>'
+            + hero_text +
             '<div class="nh-foot">快讯持续滚动更新,更多内容见下方时间轴 · 数据源:' + esc(top.get("source")) + '公开资讯流</div>'
             '</div>')
         items_html = ""
