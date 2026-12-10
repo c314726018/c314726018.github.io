@@ -106,9 +106,12 @@ except Exception as e:
     print(f"[引擎3] 异常: {e}")
 
 # ===== 引擎4:数据一致性(data.json 值 vs 页面渲染文本) =====
+# 关键:必须同源比对。原实现用本地 data.json 比对服务器 index.html,
+# 两者更新时点不同(CI 每 3 分钟滚动更新),本地数据常比服务器旧一轮,
+# 导致"值未在页面渲染"的每日误报。改为读本地生成物,与本地数据同源。
 try:
     d = json.load(open(f"{DOCS}/data.json"))
-    idx = http(f"{BASE}/index.html")
+    idx = open(f"{DOCS}/index.html", encoding="utf-8").read()  # 同源:本地 data vs 本地生成页
     au = next((x for x in d.get("items") or [] if x.get("symbol") == "Au99.99"), None)
     if au:
         last_str = f"{au['last']:,.2f}"
@@ -116,7 +119,7 @@ try:
         if last_str not in idx and f"{au['last']:.2f}" not in idx:
             findings.append({"engine": "数据一致性", "page": "index", "issue": f"Au99.99={au['last']} 未在首页渲染(或格式不同)", "severity": "warn"})
     # genTime 由 JS 渲染(静态 HTML 无值属正常),不做静态比对
-    print(f"[引擎4] 数据一致性:Au99.99={au['last'] if au else '?'} / generated={d.get('generated_at')}")
+    print(f"[引擎4] 数据一致性:Au99.99={au['last'] if au else '?'} / generated={d.get('generated_at')} (本地同源)")
 except Exception as e:
     print(f"[引擎4] 异常: {e}")
 

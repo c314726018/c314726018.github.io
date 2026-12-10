@@ -1365,22 +1365,23 @@ def ticker_html(data):
 # 五大板块数据源（主导航下拉 + 常驻二级导航条 + 首页频道网格共用）
 NAV_SECTIONS = [
     ("quotes", "行情中心", "./index.html", [
+        # 顺序严格对齐首页正文 section 顺序，避免导航与页面错位。
         # 第 1 组 · 总览(先看价)：本页锚点,平滑滚动不跳转
         ("行情概览", "./index.html#overview"),
         # 贵金属行情首页 #quotes 板块已完整覆盖(与独立频道页内容重复),
         # 归入本页锚点组并改名,不再与独立频道混在一起。
         ("贵金属行情", "./index.html#quotes"),
-        # 第 2 组 · 分类频道(首页已新增对应板块,全部本页锚点,不跳转)
-        ("期货频道", "./index.html#futures"),
-        ("国际市场", "./index.html#intl"),
-        ("全球股指", "./index.html#indices"),
-        ("汇率频道", "./index.html#fx"),
-        # 第 3 组 · 实物与参考价(本页锚点,顺序与首页正文一致)
+        # 第 2 组 · 实物与参考价(正文 physical→oil，顺序与首页一致)
         ("实物金价", "./index.html#physical"),
         ("品牌金价", "./index.html#brandPrice"),
         ("标准金条名录", "./index.html#brands"),
         ("汽柴油", "./index.html#fuel"),
         ("国际原油", "./index.html#oil"),
+        # 第 3 组 · 分类频道(首页已新增对应板块,本页锚点,不跳转)
+        ("期货频道", "./index.html#futures"),
+        ("国际市场", "./index.html#intl"),
+        ("全球股指", "./index.html#indices"),
+        ("汇率频道", "./index.html#fx"),
         # 第 4 组 · 分析工具(本页锚点)
         ("涨跌热力图", "./index.html#heat"),
         ("溢价对照", "./index.html#premium"),
@@ -2343,7 +2344,9 @@ def page_index(data):
             f'  <section class="section" id="{_slug}">\n'
             f'    <div class="section-head"><div><div class="lbl">{_lbl}</div><h2>{_title}</h2>'
             f'<p>{_desc}</p></div></div>\n'
-            f'    <div class="charts"><div class="card">'
+            # .charts 是 1fr 1fr 双列网格；单card 必须加 .full 占满整行，
+            # 否则右半列空着，出现大片无意义留白（用户指出）。
+            f'    <div class="charts"><div class="card full">'
             f'{home_channel_table(_slug, data)}'
             f'<div class="tfoot">数据每轮自动更新，涨跌幅以今开为基准计算；涨红跌绿。</div>'
             f'</div></div>\n  </section>\n')
