@@ -11,7 +11,9 @@ permissions:
 
 concurrency:
   group: jinchao-update
-  cancel-in-progress: false
+  # 新 run 启动时取消仍在运行的旧 run，避免旧代码部署覆盖新修复。
+  # 自续链由每个 run 自己在末尾 dispatch 下一轮，取消旧 run 不会断链（新 run 会接管）。
+  cancel-in-progress: true
 
 jobs:
   update:
