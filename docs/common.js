@@ -83,9 +83,20 @@
   // 同页锚点平滑滚动：左侧频道导航点击 data-anchor 时拦截，
   // 只滚动不整页刷新，避免跳转后视觉断层。跨页链接不拦截，保持正常跳转。
   // HIG: 动效有明确目的(位置转场)、低延迟；reduced-motion 下浏览器会降级为瞬时。
+  // 顶部两行导航常驻：主导航 + 二级导航。锚点落点需减去两行总高，
+  // 否则目标板块被导航遮住。用实际渲染高度计算，适配不同屏宽/字号。
+  function stickyNavHeight() {
+    var h = 0;
+    var nav = document.querySelector("header.nav");
+    var sub = document.querySelector(".subnav");
+    if (nav && getComputedStyle(nav).position === "sticky") h += nav.offsetHeight;
+    if (sub && getComputedStyle(sub).position === "sticky") h += sub.offsetHeight;
+    return h + 12; // 12pt 呼吸留白(HIG 间距刻度)
+  }
+
   function smoothScrollTo(el) {
     if (!el) return;
-    var top = el.getBoundingClientRect().top + window.pageYOffset - 16;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - stickyNavHeight();
     try { window.scrollTo({ top: top, behavior: "smooth" }); }
     catch (e) { window.scrollTo(0, top); }
     // 更新地址栏 hash 但不触发跳转(history API),便于刷新后仍定位到该板块

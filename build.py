@@ -207,7 +207,7 @@ html.dark{
   .ccard.cc-link:hover,.heat:hover,.fav:hover{transform:none}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:112px;
+html{scroll-behavior:smooth;scroll-padding-top:120px;
   /* Dynamic Type:根字号跟随系统设置。用户可在系统/浏览器调大字号，全站 rem 同步缩放 */
   font-size:100%;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;
@@ -582,7 +582,7 @@ footer.site{margin-top:52px;background:var(--brand);color:#98a8c0;font-size:0.78
 }
 @media(max-width:720px){
   .wrap{padding:0 16px}
-  html{scroll-padding-top:88px}
+  html{scroll-padding-top:140px}
   .ticker-label{padding-left:16px}
   .hero-grid{padding:var(--s-6) var(--s-5)}
   .hero h1{font-size:var(--s-5)}
@@ -809,7 +809,11 @@ select:focus{outline:none;border-color:var(--gold-2)}
 }
 
 /* ============ 常驻二级导航条（小字轻量,与一级大标签区分） ============ */
-.subnav{background:var(--surface-2);border-bottom:1px solid var(--line)}
+/* 顶部两行横向导航常驻：主导航 sticky top:0(z60)，二级导航 sticky top:65(z59)。
+   主导航实测高 65px，二级 top 设为 65 与之精确衔接，避免 1px 重叠遮挡。
+   注意：JS 锚点滚动需按两行总高做偏移，否则目标板块被导航遮住。 */
+.subnav{background:var(--surface-2);border-bottom:1px solid var(--line);
+  position:sticky;top:65px;z-index:59}
 /* 二级导航条固定单行：栏目多时不换行、不推高正文，改为横向滚动。
    HIG:内容优先——导航条高度恒定，正文起始位置在所有屏宽下稳定。 */
 .subnav-inner{display:flex;align-items:center;gap:12px;min-height:36px;flex-wrap:nowrap;min-width:0}
@@ -837,9 +841,9 @@ select:focus{outline:none;border-color:var(--gold-2)}
   .subnav-links a{border-right:none;padding:4px var(--s-3);border-radius:var(--r);background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid transparent}
 }
 
-/* ============ 金投网式三栏门户布局 ============ */
-.portal{display:grid;grid-template-columns:210px minmax(0,1fr) 360px;gap:16px;align-items:start;margin:16px 0}
-.portal-l, .portal-r{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;
+/* ============ 双栏门户布局（左栏已移除，主栏 + 右栏） ============ */
+.portal{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start;margin:16px 0}
+.portal-r{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;
   max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;
   scrollbar-color:var(--line) transparent;padding-right:2px}
 .pmod{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
@@ -950,11 +954,11 @@ select:focus{outline:none;border-color:var(--gold-2)}
   letter-spacing:1.5px;padding:var(--s-2) var(--s-2);text-align:left;border-bottom:1px solid var(--line)}
 
 @media(max-width:1080px){
-  .portal{grid-template-columns:160px minmax(0,1fr) 260px}
+  .portal{grid-template-columns:minmax(0,1fr) 260px}
 }
 @media(max-width:900px){
   .portal{grid-template-columns:1fr;gap:12px}
-  .portal-l,.portal-r{position:static}
+  .portal-r{position:static}
   .price-strip{grid-template-columns:1fr 1fr}
 }
 
@@ -1138,13 +1142,9 @@ main{counter-reset:secno}
   .tq-price{font-size:var(--s-6)}
   .tq-spark{flex:0 0 96px}
   .tq-spark svg{width:96px;height:42px}
-  /* 平板:左导航栏保留为窄列,右栏(快讯/日历)并为双列网格垫底 */
-  .portal{grid-template-columns:172px minmax(0,1fr)}
+  /* 平板:左栏已移除,右栏(快讯/日历)并为双列网格垫底 */
+  .portal{grid-template-columns:1fr}
   .portal-r{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-}
-@media(max-width:720px){
-  /* 手机:左栏频道导航隐藏(二级导航条已覆盖其入口),内容直达 */
-  .portal-l{display:none}
 }
 """
 
@@ -1471,27 +1471,11 @@ def subnav_html(active=""):
 
 
 def side_left(active):
-    """三栏布局左栏：板块导航 + 当前板块子栏目（金投网式）。
-    首页板块内的子栏目改为 data-anchor 同页锚点(JS 平滑滚动,不整页刷新);
-    跨页链接(频道页/其它页)保持 href 原样正常跳转。
+    """左栏频道导航已按用户要求移除。
+    入口全部由顶部横向导航承载：一级 nav-menu(5 板块) + 二级 subnav-links(当前板块子栏目)，
+    两行均常驻页面顶部(sticky)，不再需要竖排左栏。保留此函数签名以免改动十余处调用点。
     """
-    rows = []
-    for key, text, url, subs in NAV_SECTIONS:
-        cur = ' class="cur"' if key == active else ""
-        rows.append(f'<li><a href="{url}"{cur}>{esc(text)}</a></li>')
-        if key == active:
-            for t, u in subs:
-                if u.startswith("./index.html#"):
-                    anchor = u.split("#", 1)[1]
-                    rows.append(
-                        f'<li><a href="{u}" data-anchor="{esc(anchor)}" '
-                        f'style="padding-left:22px;font-size:11.5px;color:var(--sub)">{esc(t)}</a></li>')
-                else:
-                    rows.append(
-                        f'<li><a href="{u}" style="padding-left:22px;font-size:11.5px;color:var(--sub)">{esc(t)}</a></li>')
-    return (f'<aside class="portal-l"><div class="pmod">'
-            f'<div class="pmod-h">频道导航</div>'
-            f'<div class="pmod-b"><ul class="side-nav">{"".join(rows)}</ul></div></div></aside>')
+    return ""
 
 
 def side_right(data):
