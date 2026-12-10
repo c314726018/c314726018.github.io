@@ -56,8 +56,11 @@ jobs:
           git add data.json docs/
           [ -f alerts_state.json ] && git add alerts_state.json || true
           (git diff --cached --quiet || git commit -m "chore: 更新行情 $(date +%Y-%m-%dT%H:%M)")
-          git pull --rebase -X theirs origin main || git pull --rebase origin main || true
-          git push || { sleep 20; git pull --rebase -X theirs origin main || true; git push; }
+          # 关键：rebase 冲突时保留本地刚 build 出的生成物(-X ours)。
+          # 原用 -X theirs 会把本地新 docs/ 丢弃、用远端旧生成物覆盖，
+          # 导致前端改动每次被 CI 回滚（左栏反复复活）。
+          git pull --rebase -X ours origin main || git pull --rebase origin main || true
+          git push || { sleep 20; git pull --rebase -X ours origin main || true; git push; }
       - name: IndexNow 推送（Bing / 360 / 搜狗 / Yandex 收录）
         run: |
           KEY="7f62035e56707ee1c721b77b11de07f8"
