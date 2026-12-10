@@ -810,20 +810,30 @@ select:focus{outline:none;border-color:var(--gold-2)}
 
 /* ============ 常驻二级导航条（小字轻量,与一级大标签区分） ============ */
 .subnav{background:var(--surface-2);border-bottom:1px solid var(--line)}
-.subnav-inner{display:flex;align-items:center;gap:12px;min-height:36px;flex-wrap:wrap}
-.subnav-home{font-size:0.7188rem;color:var(--sub);white-space:nowrap}
+/* 二级导航条固定单行：栏目多时不换行、不推高正文，改为横向滚动。
+   HIG:内容优先——导航条高度恒定，正文起始位置在所有屏宽下稳定。 */
+.subnav-inner{display:flex;align-items:center;gap:12px;min-height:36px;flex-wrap:nowrap;min-width:0}
+.subnav-home{font-size:0.7188rem;color:var(--sub);white-space:nowrap;flex:0 0 auto}
 .subnav-home a{color:var(--sub)}
 .subnav-home a:hover{color:var(--gold)}
 .subnav-home i{font-style:normal;margin:0 3px;opacity:.5}
 .subnav-home b{color:var(--ink-2);font-weight:650}
-.subnav-links{display:flex;align-items:center;gap:0;flex-wrap:wrap}
-.subnav-links a{font-size:0.75rem;color:var(--sub);padding:4px var(--s-3);font-weight:500;white-space:nowrap;transition:.13s;
+/* 横向滚动容器：min-width:0 是 flex 子项可收缩的关键，否则 overflow 不生效 */
+.subnav-links{display:flex;align-items:center;gap:0;flex-wrap:nowrap;flex:1 1 auto;min-width:0;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.subnav-links::-webkit-scrollbar{height:4px}
+.subnav-links::-webkit-scrollbar-track{background:transparent}
+.subnav-links::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:2px}
+.subnav-links a{font-size:0.75rem;color:var(--sub);padding:4px var(--s-3);font-weight:500;white-space:nowrap;flex:0 0 auto;transition:.13s;
   border-right:1px solid var(--line)}
 .subnav-links a:last-child{border-right:none}
 .subnav-links a:hover{color:var(--gold);border-color:var(--gold-2);background:var(--gold-soft)}
 @media(max-width:640px){
   .subnav-inner{gap:var(--s-1);padding:var(--s-1) 20px}
-  .subnav-home{width:100%}
+  /* 手机保留"首页"入口(HIG:导航不丢功能)，仅缩写省空间 */
+  .subnav-home{font-size:0.6875rem;max-width:72px;overflow:hidden}
+  .subnav-home i,.subnav-home b{display:none}
   .subnav-links a{border-right:none;padding:4px var(--s-3);border-radius:var(--r);background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid transparent}
 }
 
