@@ -156,6 +156,31 @@ def try_auto_fix():
         return False, f"调用修复脚本异常: {type(e).__name__}: {str(e)[:100]}"
 
 
+def detect_stale(now):
+    """返回 (stale, detail)。
+    全部源读不到时做二次确认:本机网络瞬时故障(DNS/断网)会让三个源同时失败,
+    这不等于网站断链。隔 30 秒重读,仍失败才判定,避免误报。
+    """
+    gen, src = fetch_generated_at()
+    prefix = ""
+    if not gen:
+        first_fail = src
+        print(f"  首次读取全部失败({first_fail})，30 秒后二次确认...", flush=True)
+        time.sleep(30)
+        gen, src = fetch_generated_at()
+        if not gen:
+            return True, f"全部数据源均不可用(已二次确认)：{first_fail} → {src}"
+        prefix = f"二次确认成功(首次失败:{first_fail})；"
+
+    t = datetime.strptime(gen, "%Y-%m-%d %H:%M:%S").replace(tzinfo=CST)
+    age = (now - t).total_seconds() / 60
+    detail = prefix + f"线上数据时间 {gen}，距今 {age:.0f} 分钟（阈值 {THRESHOLD_MIN} 分钟，来源:{src}）"
+    if age < 0:
+        detail += "（注意：数据时间为未来，可能是时区或时钟异常）"
+        return True, detail
+    return age > THRESHOLD_MIN, detail
+
+
 def main():
     now = datetime.now(CST)
     state = load_state()
@@ -163,18 +188,7 @@ def main():
     detail = ""
 
     try:
-        gen, src = fetch_generated_at()
-        if not gen:
-            stale = True
-            detail = f"全部数据源均不可用：{src}"
-        else:
-            t = datetime.strptime(gen, "%Y-%m-%d %H:%M:%S").replace(tzinfo=CST)
-            age = (now - t).total_seconds() / 60
-            detail = f"线上数据时间 {gen}，距今 {age:.0f} 分钟（阈值 {THRESHOLD_MIN} 分钟，来源:{src}）"
-            stale = age > THRESHOLD_MIN
-            if age < 0:
-                detail += "（注意：数据时间为未来，可能是时区或时钟异常）"
-                stale = True
+        stale, detail = detect_stale(now)
     except Exception as e:
         stale = True
         detail = f"读取线上 data.json 异常：{type(e).__name__}: {str(e)[:120]}"

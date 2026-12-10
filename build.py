@@ -306,6 +306,8 @@ td a,td>a{min-height:var(--tap);display:inline-flex;align-items:center}
   box-shadow:0 0 0 4px rgba(49,196,141,.15);display:inline-block;animation:pulse 2.4s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 .topbar .tb-r{margin-left:auto;display:flex;align-items:center;gap:var(--s-3)}
+/* 顶栏右侧统一行高与基线：纯文字(数据生成/数据说明)与胶囊按钮垂直对齐 */
+.topbar .tb-r>span,.topbar .tb-r>a{line-height:20px;display:inline-flex;align-items:center}
 .topbar a{color:#dbe4f2}
 .topbar a:hover{color:var(--gold-2)}
 
@@ -850,7 +852,13 @@ select:focus{outline:none;border-color:var(--gold-2)}
 .side-nav li a{display:block;padding:var(--s-2) var(--s-2);font-size:0.7812rem;color:var(--ink-2);border-radius:var(--r-sm);line-height:1.5}
 .side-nav li a:hover{background:var(--gold-soft);color:var(--gold)}
 .side-nav li a.cur{background:var(--gold-soft);color:var(--gold);font-weight:650}
-.portal-main{display:flex;flex-direction:column;gap:var(--s-3);min-width:0}
+/* 板块间距唯一来源：所有直接子元素统一 20pt，不再叠加各板块自身 margin/padding。
+   HIG 间距刻度：20pt 属标准增量，板块之间留白一致，移除顶部滚动后的断层感。 */
+.portal-main{display:flex;flex-direction:column;gap:var(--s-5);min-width:0}
+.portal-main>.core-cards{margin:0}
+.portal-main>.hero-wrap{padding:0;margin:0}
+.portal-main>.section{padding-top:0}
+.portal-main>.ticker,.portal-main>.search-hero{margin:0}
 
 /* 模块盒（中栏,金投网式标题栏+更多） */
 .m\boxed{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
@@ -1438,14 +1446,24 @@ def subnav_html(active=""):
 
 
 def side_left(active):
-    """三栏布局左栏：板块导航 + 当前板块子栏目（金投网式）。"""
+    """三栏布局左栏：板块导航 + 当前板块子栏目（金投网式）。
+    首页板块内的子栏目改为 data-anchor 同页锚点(JS 平滑滚动,不整页刷新);
+    跨页链接(频道页/其它页)保持 href 原样正常跳转。
+    """
     rows = []
     for key, text, url, subs in NAV_SECTIONS:
         cur = ' class="cur"' if key == active else ""
         rows.append(f'<li><a href="{url}"{cur}>{esc(text)}</a></li>')
         if key == active:
-            rows.extend(f'<li><a href="{u}" style="padding-left:22px;font-size:11.5px;color:var(--sub)">{esc(t)}</a></li>'
-                        for t, u in subs)
+            for t, u in subs:
+                if u.startswith("./index.html#"):
+                    anchor = u.split("#", 1)[1]
+                    rows.append(
+                        f'<li><a href="{u}" data-anchor="{esc(anchor)}" '
+                        f'style="padding-left:22px;font-size:11.5px;color:var(--sub)">{esc(t)}</a></li>')
+                else:
+                    rows.append(
+                        f'<li><a href="{u}" style="padding-left:22px;font-size:11.5px;color:var(--sub)">{esc(t)}</a></li>')
     return (f'<aside class="portal-l"><div class="pmod">'
             f'<div class="pmod-h">频道导航</div>'
             f'<div class="pmod-b"><ul class="side-nav">{"".join(rows)}</ul></div></div></aside>')
@@ -2605,7 +2623,7 @@ def page_index(data):
     </div>
   </section>
 
-  <section class="hero-wrap" id="overview" style="margin:14px 0 0">
+  <section class="hero-wrap" id="overview">
     <div class="three-quote">
       <div class="tq" id="qm1">
         <div class="tq-tabs"><b>贵金属</b><a class="on" data-i="0">现货黄金</a><a data-i="1">黄金延期</a><a data-i="2">国际板金</a><a data-i="3">白银</a><a data-i="4">COMEX金</a><a data-i="5">COMEX银</a><span class="tq-mode"><a class="on" data-m="0">分时</a><a data-m="1">日K</a></span></div>

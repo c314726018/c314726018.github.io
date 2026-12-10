@@ -80,6 +80,36 @@
     });
   }
 
+  // 同页锚点平滑滚动：左侧频道导航点击 data-anchor 时拦截，
+  // 只滚动不整页刷新，避免跳转后视觉断层。跨页链接不拦截，保持正常跳转。
+  // HIG: 动效有明确目的(位置转场)、低延迟；reduced-motion 下浏览器会降级为瞬时。
+  function smoothScrollTo(el) {
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 16;
+    try { window.scrollTo({ top: top, behavior: "smooth" }); }
+    catch (e) { window.scrollTo(0, top); }
+    // 更新地址栏 hash 但不触发跳转(history API),便于刷新后仍定位到该板块
+    try { history.replaceState(null, "", "#" + el.id); } catch (e) {}
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[data-anchor]") : null;
+    if (!a) return;
+    var id = a.getAttribute("data-anchor");
+    var target = id ? document.getElementById(id) : null;
+    if (!target) return;  // 目标不在本页(如非首页) → 交给默认跳转
+    e.preventDefault();
+    smoothScrollTo(target);
+  });
+
+  // 带 hash 直接打开(外部链接/刷新)时也做一次平滑定位，等布局稳定后执行
+  window.addEventListener("load", function () {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (target) smoothScrollTo(target);
+  });
+
   document.addEventListener("DOMContentLoaded", function () {
     var btn = document.getElementById("themeBtn");
     if (btn) {
