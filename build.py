@@ -1442,12 +1442,26 @@ def nav_html(active=""):
 
 
 def subnav_html(active=""):
-    """常驻二级导航条：当前板块的子栏目始终可见（门户层级外显），附面包屑。"""
+    """常驻二级导航条：当前板块的子栏目始终可见（门户层级外显），附面包屑。
+    同页锚点加 data-anchor 交给 JS 平滑滚动：横向滚动容器下浏览器原生锚点会
+    把滚动预算用在横向对齐上，导致纵向落点停在中途，故必须显式拦截。
+    """
     sec = next((s for s in NAV_SECTIONS if s[0] == active), None)
     if not sec:
         return ""
     _, title, url, subs = sec
-    links = "".join(f'<a href="{u}">{esc(t)}</a>' for t, u in subs)
+    # 当前板块页面文件名：板块主链接去掉 ./ 即为当前页
+    cur_page = url.replace("./", "")
+    _links = []
+    for t, u in subs:
+        if "#" in u and u.startswith("./"):
+            page = u.split("#", 1)[0].replace("./", "")
+            if page == cur_page:  # 同页锚点：交给 JS 平滑滚动，避开横向滚动容器的原生锚点偏差
+                anchor = u.split("#", 1)[1]
+                _links.append(f'<a href="{u}" data-anchor="{esc(anchor)}">{esc(t)}</a>')
+                continue
+        _links.append(f'<a href="{u}">{esc(t)}</a>')
+    links = "".join(_links)
     return f"""<div class="subnav"><div class="wrap subnav-inner">
   <span class="subnav-home"><a href="./index.html">首页</a> <i>›</i> <b>{esc(title)}</b></span>
   <nav class="subnav-links">{links}</nav>
