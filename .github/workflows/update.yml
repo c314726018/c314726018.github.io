@@ -33,6 +33,11 @@ jobs:
           python fetch.py
           python build.py
       - name: 部署到腾讯云服务器
+        # 服务器 sshd 偶发限流(Connection closed by port 22)，单次 rsync 失败会连带
+        # 跳过后续"提交更新"，导致新数据既不到服务器也不到仓库(2026-12-10 事故)。
+        # 处理：① 内部重试 3 次(递增退避，给限流恢复时间)；② continue-on-error，
+        # 即使最终失败也不阻断提交步骤，数据至少进仓库/Pages。
+        continue-on-error: true
         env:
           SERVER_HOST: ${{ secrets.SERVER_HOST }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -41,8 +46,25 @@ jobs:
           mkdir -p ~/.ssh
           echo "$SERVER_KEY" > ~/.ssh/jinchao_deploy
           chmod 600 ~/.ssh/jinchao_deploy
-          rsync -az --delete -e "ssh -i ~/.ssh/jinchao_deploy -o StrictHostKeyChecking=accept-new" docs/ $SERVER_USER@$SERVER_HOST:/var/www/jinchao/
-          echo "已同步 $(rsync -az --stats -e "ssh -i ~/.ssh/jinchao_deploy" docs/ $SERVER_USER@$SERVER_HOST:/var/www/jinchao/ 2>&1 | grep 'Number of regular files' || echo ok)"
+          SSH_OPT="ssh -i ~/.ssh/jinchao_deploy -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=3"
+          ok=0
+          for i in 1 2 3; do
+            echo "rsync 尝试 $i/3 ..."
+            if rsync -az --delete -e "$SSH_OPT" docs/ $SERVER_USER@$SERVER_HOST:/var/www/jinchao/; then
+              echo "::notice::服务器同步成功(第 $i 次)"
+              ok=1
+              break
+            fi
+            if [ "$i" -lt 3 ]; then
+              delay=$((i * 45))
+              echo "::warning::第 $i 次同步失败，${delay}s 后重试"
+              sleep "$delay"
+            fi
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::服务器同步 3 次均失败(常见于 sshd 限流)；数据仍会提交，Pages 不受影响。"
+            exit 1
+          fi
       - name: 邮件提醒比对与发信
         env:
           MAIL_USER: ${{ secrets.MAIL_USER }}
