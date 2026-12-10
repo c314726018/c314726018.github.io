@@ -1371,9 +1371,10 @@ NAV_SECTIONS = [
     ("quotes", "行情中心", "./index.html", [
         # 第 1 组 · 总览(先看价)
         ("行情概览", "./index.html#overview"),
-        ("实时行情", "./index.html#quotes"),
-        # 第 2 组 · 分类频道(独立专题页)
-        ("贵金属频道", "./channel-gjs.html"),
+        # 第 2 组 · 分类频道
+        # 贵金属行情首页 #quotes 板块已完整覆盖(与独立频道页内容重复),
+        # 改本页锚点避免整页跳转;其余频道首页无对应板块,保留独立专题页。
+        ("贵金属频道", "./index.html#quotes"),
         ("期货频道", "./channel-qh.html"),
         ("国际市场", "./channel-intl.html"),
         ("全球股指", "./channel-gp.html"),
