@@ -814,25 +814,21 @@ select:focus{outline:none;border-color:var(--gold-2)}
    注意：JS 锚点滚动需按两行总高做偏移，否则目标板块被导航遮住。 */
 .subnav{background:var(--surface-2);border-bottom:1px solid var(--line);
   position:sticky;top:65px;z-index:59}
-/* 二级导航条固定单行：栏目多时不换行、不推高正文，改为横向滚动。
-   HIG:内容优先——导航条高度恒定，正文起始位置在所有屏宽下稳定。 */
-.subnav-inner{display:flex;align-items:center;gap:12px;min-height:36px;flex-wrap:nowrap;min-width:0}
+/* 二级导航条：一行放不下自动换行成两行（用户要求），不再横向滚动隐藏入口。
+   两行导航整体 sticky 常驻，锚点偏移由 JS 按实际高度动态计算。 */
+.subnav-inner{display:flex;align-items:center;gap:8px 12px;min-height:36px;flex-wrap:wrap;min-width:0}
 .subnav-home{font-size:0.7188rem;color:var(--sub);white-space:nowrap;flex:0 0 auto}
 .subnav-home a{color:var(--sub)}
 .subnav-home a:hover{color:var(--gold)}
 .subnav-home i{font-style:normal;margin:0 3px;opacity:.5}
 .subnav-home b{color:var(--ink-2);font-weight:650}
 /* 横向滚动容器：min-width:0 是 flex 子项可收缩的关键，否则 overflow 不生效 */
-.subnav-links{display:flex;align-items:center;gap:0;flex-wrap:nowrap;flex:1 1 auto;min-width:0;
-  overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;
-  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.subnav-links::-webkit-scrollbar{height:4px}
-.subnav-links::-webkit-scrollbar-track{background:transparent}
-.subnav-links::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:2px}
+.subnav-links{display:flex;align-items:center;gap:0;flex-wrap:wrap;flex:1 1 auto;min-width:0}
 .subnav-links a{font-size:0.75rem;color:var(--sub);padding:4px var(--s-3);font-weight:500;white-space:nowrap;flex:0 0 auto;transition:.13s;
   border-right:1px solid var(--line)}
+/* 当前栏目高亮：点击哪个哪个亮（JS 切换 .on） */
+.subnav-links a.on,.subnav-links a:hover{color:var(--on-gold);background:var(--gold);border-color:var(--gold);font-weight:650}
 .subnav-links a:last-child{border-right:none}
-.subnav-links a:hover{color:var(--gold);border-color:var(--gold-2);background:var(--gold-soft)}
 @media(max-width:640px){
   .subnav-inner{gap:var(--s-1);padding:var(--s-1) 20px}
   /* 手机保留"首页"入口(HIG:导航不丢功能)，仅缩写省空间 */
@@ -1374,18 +1370,17 @@ NAV_SECTIONS = [
         # 贵金属行情首页 #quotes 板块已完整覆盖(与独立频道页内容重复),
         # 归入本页锚点组并改名,不再与独立频道混在一起。
         ("贵金属行情", "./index.html#quotes"),
-        # 第 2 组 · 分类频道(独立专题页,首页无对应板块)
-        ("期货频道", "./channel-qh.html"),
-        ("国际市场", "./channel-intl.html"),
-        ("全球股指", "./channel-gp.html"),
-        ("汇率频道", "./channel-fx.html"),
+        # 第 2 组 · 分类频道(首页已新增对应板块,全部本页锚点,不跳转)
+        ("期货频道", "./index.html#futures"),
+        ("国际市场", "./index.html#intl"),
+        ("全球股指", "./index.html#indices"),
+        ("汇率频道", "./index.html#fx"),
         # 第 3 组 · 实物与参考价(本页锚点,顺序与首页正文一致)
         ("实物金价", "./index.html#physical"),
         ("品牌金价", "./index.html#brandPrice"),
         ("标准金条名录", "./index.html#brands"),
         ("汽柴油", "./index.html#fuel"),
         ("国际原油", "./index.html#oil"),
-        ("人民币汇率", "./index.html#fx"),
         # 第 4 组 · 分析工具(本页锚点)
         ("涨跌热力图", "./index.html#heat"),
         ("溢价对照", "./index.html#premium"),
@@ -1455,18 +1450,18 @@ def subnav_html(active=""):
     cur_page = url.replace("./", "")
     _links = []
     for t, u in subs:
+        _key = u.split("#", 1)[1] if "#" in u else u.replace("./", "").replace(".html", "")
         if "#" in u and u.startswith("./"):
             page = u.split("#", 1)[0].replace("./", "")
             if page == cur_page:  # 同页锚点：交给 JS 平滑滚动，避开横向滚动容器的原生锚点偏差
                 anchor = u.split("#", 1)[1]
-                _links.append(f'<a href="{u}" data-anchor="{esc(anchor)}">{esc(t)}</a>')
+                _links.append(f'<a href="{u}" data-anchor="{esc(anchor)}" data-nav="{esc(_key)}">{esc(t)}</a>')
                 continue
-        _links.append(f'<a href="{u}">{esc(t)}</a>')
+        _links.append(f'<a href="{u}" data-nav="{esc(_key)}">{esc(t)}</a>')
     links = "".join(_links)
     return f"""<div class="subnav"><div class="wrap subnav-inner">
   <span class="subnav-home"><a href="./index.html">首页</a> <i>›</i> <b>{esc(title)}</b></span>
   <nav class="subnav-links">{links}</nav>
-  <span class="subnav-search"><input id="siteSearch" type="text" autocomplete="off" placeholder="搜索品种…" aria-label="搜索品种"><div class="sh-sug" id="searchSug" style="display:none"></div></span>
 </div></div>"""
 
 
@@ -1763,6 +1758,33 @@ def _channel_row(qd, data):
     return {"name": qd["name"], "symbol": qd["symbol"], "last": q["last"], "pct_txt": pct_txt,
             "open": q["open"], "high": q["high"], "low": q["low"], "slug": qd["slug"],
             "unit": q["unit"] or "", "cls": cls}
+
+
+def home_channel_table(slug, data, limit=8):
+    """首页频道板块用的紧凑行情表：复用频道行数据，行内不含跳转。
+    返回 (表格HTML, 条数)；数据缺失时返回空表并保持结构稳定。
+    """
+    ids_by_slug = {
+        "futures": ["au0", "ag0", "cu0", "al0", "zn0", "ni0", "rb0", "sc0"],
+        "intl": ["xau", "gc", "si", "brent", "wti"],
+        "indices": ["sh000001", "sz399001", "sz399006", "hsi", "djia", "ixic", "spx"],
+    }
+    rows = []
+    for qd in QUOTE_DEFS:
+        if qd["slug"] not in ids_by_slug.get(slug, []):
+            continue
+        r = _channel_row(qd, data)
+        rows.append(
+            f'<tr><td class="lbl">{esc(r["name"])}</td><td class="sym">{esc(r["symbol"])}</td>'
+            f'<td class="num strong">{fmt(r["last"])}</td>'
+            f'<td class="num strong {r["cls"]}">{r["pct_txt"]}</td>'
+            f'<td class="unit">{r["unit"]}</td></tr>')
+        if len(rows) >= limit:
+            break
+    if not rows:
+        rows = ['<tr><td colspan="5" class="unit">当前无报价，稍后自动更新</td></tr>']
+    head = ('<thead><tr><th>品种</th><th>代码</th><th>最新价</th><th>涨跌幅</th><th>单位</th></tr></thead>')
+    return f'<table class="mega-table">{head}<tbody>{"".join(rows)}</tbody></table>'
 
 
 def page_channel(ch, data):
@@ -2307,6 +2329,24 @@ def page_index(data):
     intl = data.get("intl") or {}
     prim = data.get("primary") or {}
     sym = prim.get("symbol") or "Au99.99"
+
+    # 首页新增四个频道板块：让导航入口全部落在本页锚点，消除整页跳转。
+    _CH_HOME = [
+        ("futures", "FUTURES · 国内期货", "国内期货主力", "上期所/大商所/郑商所主力连续合约，人民币计价。"),
+        ("intl", "GLOBAL · 国际市场", "国际市场行情", "伦敦金、COMEX 金银与国际原油，美元计价，全球定价基准。"),
+        ("indices", "INDICES · 全球股指", "全球股指", "A 股、恒生与美股三大指数，中美港三地一览。"),
+    ]
+    _channel_sections = ""
+    for _slug, _lbl, _title, _desc in _CH_HOME:
+        _channel_sections += (
+            f'\n  <!-- ============ {_title} ============ -->\n'
+            f'  <section class="section" id="{_slug}">\n'
+            f'    <div class="section-head"><div><div class="lbl">{_lbl}</div><h2>{_title}</h2>'
+            f'<p>{_desc}</p></div></div>\n'
+            f'    <div class="charts"><div class="card">'
+            f'{home_channel_table(_slug, data)}'
+            f'<div class="tfoot">数据每轮自动更新，涨跌幅以今开为基准计算；涨红跌绿。</div>'
+            f'</div></div>\n  </section>\n')
 
     sym_pool = []
     for it in items:
@@ -2972,6 +3012,7 @@ def page_index(data):
     </div>
   </section>
 
+  {_channel_sections}
   <!-- ============ 人民币汇率(P0 拆分) ============ -->
   <section class="section" id="fx">
     <div class="section-head">

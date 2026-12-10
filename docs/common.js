@@ -103,15 +103,40 @@
     try { history.replaceState(null, "", "#" + el.id); } catch (e) {}
   }
 
+  // 二级导航高亮：点哪个哪个亮。HIG: 当前位置必须可感知，状态变更立即反馈。
+  function markSubnavActive(a) {
+    if (!a) return;
+    var links = document.querySelectorAll(".subnav-links a[data-nav]");
+    Array.prototype.forEach.call(links, function (link) {
+      link.classList.remove("on");
+      link.removeAttribute("aria-current");
+    });
+    a.classList.add("on");
+    a.setAttribute("aria-current", "location");
+  }
+  function markSubnavByHash() {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var link = document.querySelector('.subnav-links a[data-nav="' + id + '"]') ||
+               document.querySelector('.subnav-links a[data-anchor="' + id + '"]');
+    if (link) markSubnavActive(link);
+  }
+
   document.addEventListener("click", function (e) {
+    var nav = e.target && e.target.closest ? e.target.closest("a[data-nav]") : null;
+    if (nav) markSubnavActive(nav);
     var a = e.target && e.target.closest ? e.target.closest("a[data-anchor]") : null;
     if (!a) return;
     var id = a.getAttribute("data-anchor");
-    var target = id ? document.getElementById(id) : null;
+    if (!id) return;
+    var target = document.getElementById(id);
     if (!target) return;  // 目标不在本页(如非首页) → 交给默认跳转
     e.preventDefault();
     smoothScrollTo(target);
+    markSubnavActive(a);
   });
+
+  window.addEventListener("hashchange", markSubnavByHash);
 
   // 带 hash 直接打开(外部链接/刷新)时也做一次平滑定位，等布局稳定后执行
   window.addEventListener("load", function () {
@@ -122,6 +147,8 @@
   });
 
   document.addEventListener("DOMContentLoaded", function () {
+    markSubnavByHash();  // 刷新/外部锚点进入时同步高亮
+
     var btn = document.getElementById("themeBtn");
     if (btn) {
       btn.addEventListener("click", function () {
