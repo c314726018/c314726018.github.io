@@ -1393,7 +1393,9 @@ NAV_SECTIONS = [
         ("溢价数据", "./data.html#premium"),
         ("汇率一览", "./data.html#fx"),
         ("历史日线", "./data.html#history"),
-        ("历史走势", "./history.html"),
+        # 历史走势改为数据中心本页 #trend 板块(用户要求二级导航只滚动不跳转)。
+        # 独立K线页 history.html 仍保留,入口在 #trend 板块"看完整K线图"按钮与页脚。
+        ("历史走势", "./data.html#trend"),
     ]),
     ("calendar", "财经日历", "./calendar.html", [
         ("经济事件", "./calendar.html#events"),
@@ -1786,6 +1788,60 @@ def home_channel_table(slug, data, limit=8):
         rows = ['<tr><td colspan="5" class="unit">当前无报价，稍后自动更新</td></tr>']
     head = ('<thead><tr><th>品种</th><th>代码</th><th>最新价</th><th>涨跌幅</th><th>单位</th></tr></thead>')
     return f'<table class="mega-table">{head}<tbody>{"".join(rows)}</tbody></table>'
+
+
+def trend_svg(data, symbol="AU0", limit=90, w=920, h=240):
+    """用真实日线收盘价生成内联 SVG 走势图（构建期静态生成，零 JS 依赖）。
+    用于数据中心 #trend 板块，使"历史走势"导航落在本页且不跨页跳转。
+    涨红跌绿遵循中国市场习惯；首尾标注日期与价格。"""
+    kl = (data.get("klines") or {}).get(symbol) or []
+    kl = kl[-limit:]
+    closes = []
+    for k in kl:
+        try:
+            closes.append((k.get("d"), float(k.get("c"))))
+        except (TypeError, ValueError):
+            continue
+    if len(closes) < 2:
+        return ('<div class="callout">历史走势数据累积中，达到 2 个交易日后自动显示。</div>')
+    vals = [v for _, v in closes]
+    vmin, vmax = min(vals), max(vals)
+    span = (vmax - vmin) or 1.0
+    pad_x, pad_y = 46, 18
+    plot_w, plot_h = w - pad_x * 2, h - pad_y * 2
+    n = len(vals)
+    pts = []
+    for i, v in enumerate(vals):
+        x = pad_x + (plot_w * i / (n - 1))
+        y = pad_y + plot_h * (1 - (v - vmin) / span)
+        pts.append((x, y))
+    poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    up = vals[-1] >= vals[0]
+    stroke = "var(--up)" if up else "var(--down)"
+    area_pts = f"{pad_x},{pad_y+plot_h} {poly} {pad_x+plot_w},{pad_y+plot_h}"
+    def y_of(frac):
+        return pad_y + plot_h * (1 - frac)
+    grid = ""
+    for i in range(5):
+        gy = pad_y + plot_h * i / 4
+        gv = vmax - span * i / 4
+        grid += (f'<line x1="{pad_x}" y1="{gy:.1f}" x2="{pad_x+plot_w}" y2="{gy:.1f}" '
+                 f'stroke="var(--line)" stroke-width="1" opacity=".6"/>'
+                 f'<text x="{pad_x-8}" y="{gy+4:.1f}" text-anchor="end" '
+                 f'font-size="11" fill="var(--sub)">{gv:,.0f}</text>')
+    last_x, last_y = pts[-1]
+    first_date, last_date = closes[0][0], closes[-1][0]
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="auto" role="img" '
+            f'aria-label="沪金主力近 {n} 个交易日收盘价走势，由 {first_date} 至 {last_date}">'
+            f'{grid}'
+            f'<polygon points="{area_pts}" fill="{stroke}" opacity=".08"/>'
+            f'<polyline points="{poly}" fill="none" stroke="{stroke}" stroke-width="2" '
+            f'stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3.5" fill="{stroke}"/>'
+            f'<text x="{pad_x}" y="{h-2}" font-size="11" fill="var(--sub)">{first_date}</text>'
+            f'<text x="{pad_x+plot_w}" y="{h-2}" text-anchor="end" font-size="11" '
+            f'fill="var(--sub)">{last_date}　{vals[-1]:,.2f} 元/克</text>'
+            f'</svg>')
 
 
 def page_channel(ch, data):
@@ -4025,6 +4081,9 @@ def page_data(data, hist):
     oil = data.get("oil") or {}
     fx = data.get("fx") or []
 
+    # 历史走势图（静态 SVG,本页锚点 #trend,供二级导航"历史走势"滚动定位）
+    trend_chart_svg = trend_svg(data, "AU0", limit=90)
+
     # 衍生指标
     def ratio(a, b, unit=""):
         try:
@@ -4123,6 +4182,18 @@ def page_data(data, hist):
         <thead><tr><th>币种</th><th>代码</th><th>兑人民币</th><th>人民币兑</th></tr></thead>
         <tbody>{fx_rows_html}</tbody>
       </table>
+    </div>
+  </section>
+
+  <section class="section" id="trend">
+    <div class="section-head">
+      <div><div class="lbl">TREND · 历史走势</div><h2>沪金主力收盘价走势</h2>
+        <p>近 90 个交易日收盘价走势，数据来自上海黄金交易所沪金主力连续合约，涨红跌绿。</p></div>
+      <div class="side"><a class="btn ghost" href="./history.html">看完整 K 线图 →</a></div>
+    </div>
+    <div class="card">
+      {trend_chart_svg}
+      <div class="tfoot">走势由每轮抓取的真实日线收盘价绘制；完整蜡烛图见独立历史页。仅供参考，不构成投资建议。</div>
     </div>
   </section>
 
