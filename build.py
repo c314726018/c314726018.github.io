@@ -144,7 +144,7 @@ CSS = r"""
   --s-1:4pt; --s-2:8pt; --s-3:12pt; --s-4:16pt; --s-5:20pt; --s-6:24pt; --s-8:32pt;
   /* 字号层级：macOS 正文 13pt，整体比 iOS 小（13/17 比例），信息密度更高 */
   --fs-large-title:1.75rem; --fs-title:1.25rem; --fs-subtitle:0.9375rem;
-  --fs-body:0.8125rem; --fs-footnote:0.6875rem; --fs-caption:0.625rem;
+  --fs-body:0.8125rem; --fs-footnote:0.6875rem; --fs-caption:0.6875rem;
   /* 焦点环与点击目标：macOS 推荐 28×28pt，最低 20×20pt（不需要 44pt 大触控区）*/
   --focus:var(--accent); --tap:28pt; --tap-min:20pt;
   /* 阴影：指针平台可略清晰，仍柔和、仅用于层级区分 */
@@ -292,7 +292,7 @@ td a,td>a{min-height:var(--tap);display:inline-flex;align-items:center}
 /* HIG:SVG 图标垂直居中对齐文字，颜色继承 currentColor */
 .ico{display:inline-block;vertical-align:-0.15em;flex:0 0 auto}
 .btn .ico,.tb-btn .ico,.badge .ico,.icon-btn .ico{vertical-align:-0.2em}
-.num,.ov-val,.hero-price,.tk-v{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.num,.ov-val,.hero-price,.tk-v,th,td,.chg,.strong,.unit,.a-val,.qh-meta{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 .wrap{max-width:1660px;margin:0 auto;padding:0 var(--s-6);
   padding-left:max(var(--s-6),env(safe-area-inset-left));
   padding-right:max(var(--s-6),env(safe-area-inset-right))}
@@ -341,7 +341,7 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--surface);
   background:linear-gradient(145deg,#e6bd55,#b5840f);color:#231704;font-weight:800;font-size:0.875rem;
   letter-spacing:-.5px;box-shadow:0 4px 12px rgba(180,132,11,.28)}
 .brand-txt strong{display:block;font-size:0.9375rem;line-height:1.15;letter-spacing:.3px}
-.brand-txt small{display:block;font-size:0.5625rem;letter-spacing:1.4px;color:var(--sub);text-transform:uppercase;margin-top:3px}
+.brand-txt small{display:block;font-size:0.6875rem;letter-spacing:1.4px;color:var(--sub);text-transform:uppercase;margin-top:3px}
 .nav-menu{display:flex;align-items:center;gap:4px;flex:1}
 .nav-menu a{font-size:0.8438rem;color:var(--ink-2);padding:8px 12px;border-radius:var(--r);transition:.15s;white-space:nowrap}
 .nav-menu a:hover{background:var(--surface-2);color:var(--gold)}
@@ -388,7 +388,7 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--surface);
   padding:var(--s-4) 16px;backdrop-filter:blur(6px)}
 .hs .k{font-size:0.7188rem;color:#a9b8cf;display:flex;align-items:center;gap:var(--s-1)}
 .hs .v{font-size:var(--s-5);font-weight:700;margin-top:var(--s-2);letter-spacing:-.5px}
-.hs .t{font-size:0.6562rem;color:#8c9db8;margin-top:3px}
+.hs .t{font-size:0.6875rem;color:#8c9db8;margin-top:3px}
 .hs .v.up{color:#ff8f72}.hs .v.down{color:#5fd6a0}
 
 /* 概览卡 */
@@ -415,6 +415,21 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--surface);
 .section-head h1,.section-head h2{letter-spacing:.5px;font-size:var(--fs-title);margin:var(--s-1) 0 0;letter-spacing:-.3px;font-weight:700}
 .section-head p{color:var(--sub);font-size:0.8125rem;margin:var(--s-1) 0 0}
 .section-head .side{color:var(--sub);font-size:0.75rem}
+/* HIG:数据时间标签——按时效分层(实时/每日/T+1),构建期统一注入板块标题旁 */
+.fresh-tag{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
+  margin-left:10px;padding:3px 9px;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:var(--surface-2);color:var(--sub);
+  font-size:0.6875rem;font-weight:600;letter-spacing:0;line-height:1.45;white-space:nowrap}
+.fresh-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sub);flex:0 0 auto}
+.fresh-tag.fresh-live{border-color:color-mix(in srgb,var(--gold-2) 35%,var(--line));
+  background:var(--gold-soft);color:var(--gold-ink)}
+.fresh-tag.fresh-live::before{background:var(--gold-2)}
+.fresh-tag.fresh-daily{color:var(--ink-2)}
+.fresh-tag.fresh-daily::before{background:var(--ink-2)}
+.fresh-tag.fresh-t1{color:var(--sub)}
+/* HIG:长文本阅读宽度上限(约 45-50 汉字/行),避免 1660 容器里行长过长 */
+.section-head p,.hint,.tfoot,.doc p,.doc li,.doc h2,.doc h3,
+.card > p,.dr-body,.steps{max-width:760px}
 
 /* 卡片 / 表格 */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
@@ -477,6 +492,16 @@ tbody tr:last-child td{border-bottom:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .btn.ghost{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
 .btn.ghost:hover{border-color:var(--gold-2);color:var(--gold);background:var(--gold-soft)}
+/* HIG:按钮主次层级——主操作实心、次操作描边、三级文字;小尺寸按钮默认走次要层级 */
+.btn.primary{background:var(--gold);color:var(--on-gold);border-color:transparent}
+.btn.secondary{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.btn.secondary:hover{border-color:var(--gold-2);color:var(--gold);background:var(--gold-soft)}
+.btn.quiet{background:transparent;border:1px solid transparent;color:var(--sub)}
+.btn.quiet:hover{color:var(--gold);background:var(--gold-soft)}
+.btn.mini{font-size:0.75rem;padding:5px 10px;border-radius:var(--r-sm);
+  background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);font-weight:600}
+.btn.mini:hover{border-color:var(--gold-2);color:var(--gold);background:var(--gold-soft)}
+.btn.mini.gold,.btn.mini.primary{background:var(--gold);color:var(--on-gold);border-color:transparent}
 .hint{color:var(--sub);font-size:0.7188rem;line-height:1.75;margin-top:12px}
 #alertList{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 #alertList li{display:flex;align-items:center;gap:var(--s-2);background:var(--surface-2);
@@ -764,7 +789,7 @@ select:focus{outline:none;border-color:var(--gold-2)}
 .cal-item .ci-date{font-size:0.7188rem;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:.3px}
 .cal-item .ci-name{font-size:0.875rem;font-weight:700;margin:var(--s-1) 0 var(--s-1);line-height:1.45}
 .cal-item .ci-meta{font-size:0.7188rem;color:var(--sub);line-height:1.7}
-.cal-item .ci-imp{display:inline-flex;align-items:center;gap:4px;font-size:0.6562rem;font-weight:700;
+.cal-item .ci-imp{display:inline-flex;align-items:center;gap:4px;font-size:0.6875rem;font-weight:700;
   padding:2px 8px;border-radius:var(--r-lg);margin-top:8px}
 .imp-high .ci-imp{background:color-mix(in srgb,#e11d48 12%,transparent);color:#e11d48}
 .imp-mid .ci-imp{background:var(--gold-soft);color:var(--gold-ink)}
@@ -784,7 +809,7 @@ select:focus{outline:none;border-color:var(--gold-2)}
 .acad-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:20px;
   box-shadow:var(--shadow);transition:.15s;display:flex;flex-direction:column}
 .acad-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-.acad-card .a-tag{display:inline-block;font-size:0.6562rem;font-weight:700;letter-spacing:.4px;padding:2px var(--s-2);
+.acad-card .a-tag{display:inline-block;font-size:0.6875rem;font-weight:700;letter-spacing:.4px;padding:2px var(--s-2);
   border-radius:var(--r-lg);background:var(--gold-soft);color:var(--gold-ink);margin-bottom:var(--s-2);align-self:flex-start}
 .acad-card h3{font-size:0.9375rem;margin:0 0 8px;line-height:1.5;font-weight:700}
 .acad-card p{margin:0;font-size:0.7812rem;color:var(--ink-2);line-height:1.75;flex:1}
@@ -824,7 +849,7 @@ select:focus{outline:none;border-color:var(--gold-2)}
 .subnav-home b{color:var(--ink-2);font-weight:650}
 /* 横向滚动容器：min-width:0 是 flex 子项可收缩的关键，否则 overflow 不生效 */
 .subnav-links{display:flex;align-items:center;gap:0;flex-wrap:wrap;flex:1 1 auto;min-width:0}
-.subnav-links a{font-size:0.75rem;color:var(--sub);padding:4px var(--s-3);font-weight:500;white-space:nowrap;flex:0 0 auto;transition:.13s;
+.subnav-links a{font-size:0.75rem;color:var(--sub);padding:6px var(--s-3);font-weight:500;white-space:nowrap;flex:0 0 auto;transition:.13s;min-height:var(--tap);
   border-right:1px solid var(--line)}
 /* 当前栏目高亮：点击哪个哪个亮（JS 切换 .on） */
 .subnav-links a.on,.subnav-links a:hover{color:var(--on-gold);background:var(--gold);border-color:var(--gold);font-weight:650}
@@ -834,7 +859,7 @@ select:focus{outline:none;border-color:var(--gold-2)}
   /* 手机保留"首页"入口(HIG:导航不丢功能)，仅缩写省空间 */
   .subnav-home{font-size:0.6875rem;max-width:72px;overflow:hidden}
   .subnav-home i,.subnav-home b{display:none}
-  .subnav-links a{border-right:none;padding:4px var(--s-3);border-radius:var(--r);background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid transparent}
+  .subnav-links a{border-right:none;padding:6px var(--s-3);border-radius:var(--r);min-height:var(--tap);background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid transparent}
 }
 
 /* ============ 双栏门户布局（左栏已移除，主栏 + 右栏） ============ */
@@ -857,7 +882,7 @@ select:focus{outline:none;border-color:var(--gold-2)}
 .mini-list li:hover{background:var(--surface-2)}
 .mini-list li:hover a{color:var(--gold)}
 .pmod-b .mini-list a:hover{color:var(--gold)}
-.pmod-b .mini-list .t{color:var(--sub);font-size:0.6562rem;margin-right:var(--s-1);font-variant-numeric:tabular-nums}
+.pmod-b .mini-list .t{color:var(--sub);font-size:0.6875rem;margin-right:var(--s-1);font-variant-numeric:tabular-nums}
 .side-nav{list-style:none;margin:0;padding:0}
 .side-nav li a{display:block;padding:var(--s-2) var(--s-2);font-size:0.7812rem;color:var(--ink-2);border-radius:var(--r-sm);line-height:1.5}
 .side-nav li a:hover{background:var(--gold-soft);color:var(--gold)}
@@ -890,7 +915,7 @@ select:focus{outline:none;border-color:var(--gold-2)}
 .price-cell{background:var(--surface);padding:12px var(--s-3)}
 .price-cell .pk{font-size:var(--s-3);color:var(--sub);margin-bottom:var(--s-1)}
 .price-cell .pv{font-size:var(--s-5);font-weight:750;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.15}
-.price-cell .pt{font-size:0.6562rem;color:var(--sub);margin-top:4px}
+.price-cell .pt{font-size:0.6875rem;color:var(--sub);margin-top:4px}
 .ov-strip{display:flex;gap:var(--s-5);flex-wrap:wrap;padding:8px var(--s-3);margin-top:8px;font-size:0.7188rem;color:var(--sub);
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm)}
 .ov-strip b{margin-left:4px;font-variant-numeric:tabular-nums}
@@ -927,7 +952,7 @@ select:focus{outline:none;border-color:var(--gold-2)}
 .fxchg{font-size:0.75rem;font-weight:650}
 .fxchg.up{color:var(--up)}
 .fxchg.down{color:var(--down)}
-.fxnote{font-size:0.6562rem;color:var(--sub);line-height:1.5;border-top:1px dashed var(--line-2);padding-top:var(--s-1)}
+.fxnote{font-size:0.6875rem;color:var(--sub);line-height:1.5;border-top:1px dashed var(--line-2);padding-top:var(--s-1)}
 .tq-spark{flex:0 0 118px;text-align:right}
 .tq-spark svg{width:118px;height:46px}
 .tq-sub{font-size:0.6875rem;color:var(--sub);line-height:1.6}
@@ -983,8 +1008,8 @@ main{counter-reset:secno}
 /* ============ 图表工具行/副图/全屏/自选 ============ */
 .tq-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:var(--s-1) var(--s-2) var(--s-2);border-top:1px dashed var(--line-2)}
 .tq-tools .tt-g{display:inline-flex;align-items:center;gap:2px}
-.tq-tools .tt-g::before{content:attr(data-g);font-size:0.5938rem;color:var(--sub);margin-right:1px;letter-spacing:.5px}
-.tq-tools a{font-size:0.6562rem;color:var(--ink-2);padding:3px var(--s-2);border-radius:var(--r-sm);cursor:pointer;transition:.12s;white-space:nowrap;
+.tq-tools .tt-g::before{content:attr(data-g);font-size:0.6875rem;color:var(--sub);margin-right:1px;letter-spacing:.5px}
+.tq-tools a{font-size:0.6875rem;color:var(--ink-2);padding:3px var(--s-2);border-radius:var(--r-sm);cursor:pointer;transition:.12s;white-space:nowrap;
   border:1px solid var(--line);background:var(--surface)}
 .tq-tools a:hover{color:var(--gold);border-color:var(--gold-2);background:var(--gold-soft)}
 .tq-tools a.on{color:var(--on-gold);background:var(--gold);border-color:var(--gold);font-weight:650}
@@ -1002,7 +1027,7 @@ main{counter-reset:secno}
 .fav:hover{color:var(--gold);background:var(--gold-soft);transform:scale(1.15)}
 .fav.on{color:var(--gold)}
 
-.pmod-b .mini-list .mini-sub{font-size:0.6562rem;color:var(--sub);line-height:1.6;margin-top:2px}
+.pmod-b .mini-list .mini-sub{font-size:0.6875rem;color:var(--sub);line-height:1.6;margin-top:2px}
 
 .pmod-b .mini-list .mini-sub{font-size:var(--s-3);color:var(--sub);line-height:1.6;margin-top:2px}
 
@@ -1038,7 +1063,7 @@ main{counter-reset:secno}
 .alert-type{display:flex;gap:8px;margin:var(--s-2) 0}
 .alert-type a{padding:var(--s-1) var(--s-3);border:1px solid var(--line);border-radius:var(--r-pill);font-size:0.7812rem;color:var(--sub);cursor:pointer}
 .alert-type a.on{color:var(--gold);border-color:var(--gold-2);background:rgba(184,134,11,.1);font-weight:650}
-.alert-type .pro-tag{font-size:0.625rem;color:var(--gold-2)}
+.alert-type .pro-tag{font-size:0.6875rem;color:var(--gold-2)}
 .rule-item{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;font-size:0.7812rem;color:var(--ink)}
 .faq-list{display:flex;flex-direction:column;gap:var(--s-2)}
 .faq b{font-size:var(--s-3);color:var(--ink)}
@@ -4336,6 +4361,98 @@ def inject_global_a11y():
             pass
 
 
+
+def inject_data_freshness_labels(data):
+    # HIG 数据时间标签：按时效分层(实时/每日/T+1)在板块标题旁标注更新时刻。
+    # 构建期一处后处理覆盖全站；幂等：先清除旧徽章再重新注入。
+    # 静态资料板块(企业名录/术语表/FAQ/关于/同类品种等)不标注，避免误导。
+    import re as _re
+    import glob as _glob
+
+    gen = str(data.get("generated_at") or "")
+    _m = _re.search(r"(\d{2}:\d{2})", gen)
+    live_hm = _m.group(1) if _m else "--:--"
+
+    def _iso(s):
+        s = str(s or "")
+        m = _re.search(r"(\d{4})\D+(\d{1,2})\D+(\d{1,2})", s)
+        if m:
+            return "%s-%02d-%02d" % (m.group(1), int(m.group(2)), int(m.group(3)))
+        return s[:10] if len(s) >= 10 else "—"
+
+    daily_date = _iso((data.get("daily_report") or {}).get("date"))
+    brand_date = _iso((data.get("brands_real") or {}).get("date"))
+    klines = (data.get("klines") or {}).get("AU0") or []
+    kline_date = _iso(klines[-1].get("d")) if klines else "—"
+
+    # 实时：随数据管道 30 分钟抓取的行情类板块
+    live_ids = {
+        "quotes", "physical", "oil", "futures", "intl", "indices", "fx",
+        "heat", "premium", "charts", "tools", "sim",
+        "indicators", "qchart", "chList", "fxtool",
+    }
+    # 每日：品牌挂牌价 / AI 日报
+    daily_ids = {"brandPrice", "dailyReport"}
+    # T+1：交易日收盘后更新的日线数据
+    t1_ids = {"trend", "history"}
+
+    def badge(sid):
+        if sid in t1_ids:
+            return ('<span class="fresh-tag fresh-t1" title="日线数据按交易日收盘后更新">'
+                    '日线 T+1 · 最新 ' + kline_date + '</span>')
+        if sid in daily_ids:
+            d = brand_date if sid == "brandPrice" else daily_date
+            return ('<span class="fresh-tag fresh-daily" title="每日随数据管道更新">'
+                    '每日更新 · ' + d + '</span>')
+        return ('<span class="fresh-tag fresh-live" title="数据生成 ' + gen + '">'
+                '更新于 ' + live_hm + ' · 实时</span>')
+
+    clearing = _re.compile(r'<span class="fresh-tag[^>]*>.*?</span>', _re.S)
+    sec_re = _re.compile(r'(<section\b[^>]*\bid="([^"]+)"[^>]*>)(.*?)(</section>)', _re.S)
+    total = 0
+
+    for path in _glob.glob(os.path.join(DOCS, "*.html")):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                html = f.read()
+        except OSError:
+            continue
+        orig = html
+        html = clearing.sub("", html)
+
+        def _sec(m):
+            nonlocal total
+            sid, body = m.group(2), m.group(3)
+            if sid in live_ids or sid in daily_ids or sid in t1_ids:
+                hi = body.find('class="section-head"')
+                if hi >= 0:
+                    frag = body[hi:hi + 700]
+                    # 已有"数据更新/数据生成"标注的板块不重复注入(如频道页)
+                    if ("数据更新:" in frag) or ("数据生成：" in frag):
+                        return m.group(0)
+                    hm = _re.search(r'</h[12]>', body[hi:hi + 900])
+                    if hm:
+                        at = hi + hm.start()
+                        total += 1
+                        return m.group(1) + body[:at] + badge(sid) + body[at:] + m.group(4)
+            return m.group(0)
+
+        html = sec_re.sub(_sec, html)
+
+        # 快讯页：标题栏为 .mbox-h，没有 section-head，单独注入
+        if os.path.basename(path) == "news.html":
+            mh = _re.search(r'(<div class="mbox-h">\s*<span class="mh-l">[^<]*</span>)', html)
+            if mh:
+                html = html[:mh.end()] + badge("live") + html[mh.end():]
+                total += 1
+
+        if html != orig:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(html)
+
+    print("[ok] 数据时间标签注入 %d 处（实时/每日/T+1 分层）" % total)
+
+
 def main():
     data = load_data()
     os.makedirs(DOCS, exist_ok=True)
@@ -4397,6 +4514,7 @@ def main():
 
     apply_static_compliance()
     inject_global_a11y()
+    inject_data_freshness_labels(data)
     print("[ok] 备案合规模式" if COMPLIANCE_MODE else "[ok] 完整模式")
 
     # IndexNow key 校验文件（必须位于 https://<host>/<key>.txt）
