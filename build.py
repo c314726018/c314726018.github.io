@@ -556,6 +556,8 @@ footer.site{margin-top:52px;background:var(--brand);color:#98a8c0;font-size:0.78
 .foot-col a:hover{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
 .foot-bottom{border-top:1px solid var(--line);padding:12px 0 20px;font-size:0.6875rem;color:var(--sub);line-height:1.7}
 .foot-bottom strong{color:#b9c6da}
+.foot-bottom a{color:#b9c6da;text-decoration:none}
+.foot-bottom a:hover{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
 
 /* 悬浮 */
 .back-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:var(--r);
@@ -2024,7 +2026,8 @@ def footer_html():
     <strong>免责声明：</strong>本站为行情信息聚合展示，价格以上海黄金交易所及相应机构官方发布为准。
     所有内容仅供信息参考，不构成任何投资建议、要约或交易依据。黄金价格波动较大，投资需自行判断并承担风险。<br>
     数据更新：每 30 分钟自动抓取 · 浏览器每 60 秒检查更新 · 非交易时段显示最近一次有效报价 · 快讯来自华尔街见闻公开流<br>
-    © 2026 金衡网 · 本站为个人自建的行情信息整理页面,内容仅供参考,不构成投资建议。
+    © 2026 金衡网 · 本站为个人自建的行情信息整理页面,内容仅供参考,不构成投资建议。<br>
+    <span class="beian"><a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow">京ICP备2026081714号-2</a></span>
   </div>
 </footer>
 <button class="back-top" id="backTop" type="button" aria-label="返回顶部">{ico("up",20)}</button>

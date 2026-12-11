@@ -427,6 +427,8 @@ footer.site{margin-top:52px;background:var(--brand);color:#98a8c0;font-size:0.78
 .foot-col a:hover{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
 .foot-bottom{border-top:1px solid var(--line);padding:12px 0 20px;font-size:0.6875rem;color:var(--sub);line-height:1.7}
 .foot-bottom strong{color:#b9c6da}
+.foot-bottom a{color:#b9c6da;text-decoration:none}
+.foot-bottom a:hover{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
 
 /* 悬浮 */
 .back-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:var(--r);
