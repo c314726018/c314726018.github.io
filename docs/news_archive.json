@@ -1,5 +1,26 @@
 [
  {
+  "title": "Principal Financial：用户现在可以登入，可以访问自己的账户",
+  "text": "Principal Financial：用户现在可以登入，可以访问自己的账户。（CNBC）",
+  "time": "2026-12-14 19:14",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3215109"
+ },
+ {
+  "title": "Citadel Securities的CEO Peng Zhao呼吁美国纽约市长",
+  "text": "Citadel Securities的CEO Peng Zhao呼吁美国纽约市长马姆达尼解决当地的安全问题。",
+  "time": "2026-12-14 19:10",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3215108"
+ },
+ {
+  "title": "甘肃会宁震区最低温将降至零下15℃，气象部门启动Ⅰ级应急响应",
+  "text": "总台记者从甘肃省气象局获悉，受持续降雪天气影响，会宁县目前以小雪为主，县城累计降雪5.7毫米、积雪深度3厘米，部分乡镇积雪最深达6厘米。未来三天，当地仍多降雪且大幅降温，最低气温将降至零下15℃。针对地震叠加雨雪低温天气，会宁县气象局已启动重大气象保障Ⅰ级应急响应。（央视）",
+  "time": "2026-12-14 19:08",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3215107"
+ },
+ {
   "title": "OpenAI推出Skydive计算机使用界面",
   "text": "OpenAI将允许用户以人类语速通过语音操控电脑。\n\n推出Skydive计算机使用界面；向欧洲经济区/英国/瑞士以外的ChatGPT Pro用户及所有商业高级用户逐步推出Skydive。",
   "time": "2026-12-14 19:05",
@@ -56,8 +77,8 @@
   "uri": "https://wallstreetcn.com/livenews/3215097"
  },
  {
-  "title": "巴克莱下调委内瑞拉债券评级至低配，之前为平配/持有",
-  "text": "巴克莱下调委内瑞拉债券评级至低配，之前为平配/持有。",
+  "title": "巴克莱下调委内瑞拉债券评级，警告当前价格难以自圆其说",
+  "text": "巴克莱银行将委内瑞拉债券的评级从“市场标配”下调至“低配”，并警告称，该国偿还债务的能力远低于投资者对债务追偿的预期，其中一种情景显示债券价格存在45%的下行空间。\n\n包括Alejandro Arreaza和Jason Keene在内的分析师在周一的一份报告中写道：“我们的追偿分析表明，即使在比临时当局设想更为激进的财政调整路径下，当前价格也难以得到合理支撑。”\n\n基于当局的宏观经济框架以及巴克莱对债务可持续性和融资的假设，分析师预计债权人最终能收回总债权的14.3%和本金的26%，这意味着债券价格应处于“当前水平的大约一半”。",
   "time": "2026-12-14 18:24",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3215096"
@@ -68,6 +89,13 @@
   "time": "2026-12-14 18:24",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3215095"
+ },
+ {
+  "title": "巴克莱下调委内瑞拉债券评级至低配，之前为平配/持有",
+  "text": "巴克莱下调委内瑞拉债券评级至低配，之前为平配/持有。",
+  "time": "2026-12-14 18:24",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3215096"
  },
  {
   "title": "OpenAI宣布整合Chat与Work功能，简化ChatGPT使用体验",
@@ -2070,33 +2098,5 @@
   "time": "2026-12-14 06:27",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3214672"
- },
- {
-  "title": "现货白银日内跌幅达1.5%，报43.13美元/盎司；纽约银日内跌幅达1.0%，报",
-  "text": "现货白银日内跌幅达1.5%，报43.13美元/盎司；纽约银日内跌幅达1.0%，报43.23美元/盎司。",
-  "time": "2026-12-14 06:26",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3214671"
- },
- {
-  "title": "印度最大航空公司IndiGo取消12%的航班 受微软Azure存储服务故障影响",
-  "text": "IndiGo表示已恢复计算机系统，此前微软Azure存储服务出现故障，此次中断导致这家印度最大航空公司取消了周一12%的计划航班。该公司在当地时间06:55发布的X贴文表示，系统恢复上线后，服务正逐步趋于稳定。不过，系统恢复已太晚，周一仍出现了大范围的航班时刻调整。",
-  "time": "2026-12-14 06:21",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3214670"
- },
- {
-  "title": "Meta旗下Instagram、Facebook和WhatsApp出现大范围服务中断",
-  "text": "Meta旗下Instagram、Facebook和WhatsApp出现大范围服务故障，用户无法刷新动态、发布内容或发送消息和媒体文件。据Downdetector数据，美国Instagram故障报告超过3.4万条，Facebook超过8000条，Messenger、Threads等服务也出现大量登录和加载问题。（彭博）",
-  "time": "2026-12-14 06:20",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3214669"
- },
- {
-  "title": "摩根士丹利放弃对土耳其银行股的战术性看多观点",
-  "text": "摩根士丹利放弃对土耳其银行股的战术性看多观点。",
-  "time": "2026-12-14 06:18",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3214668"
  }
 ]
