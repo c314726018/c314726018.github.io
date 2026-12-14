@@ -1,5 +1,19 @@
 [
  {
+  "title": "截至早盘收盘，日经225指数涨2.1%，东证指数涨1.1%",
+  "text": "截至早盘收盘，日经225指数涨2.1%，东证指数涨1.1%。",
+  "time": "2026-12-14 02:32",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3214595"
+ },
+ {
+  "title": "微软云服务全球多地故障超八小时，疑与软件变更有关",
+  "text": "当地时间12月13日，微软的Azure状态页面显示，从17:30 UTC（协调世界时，北京时间14日1时30分）左右起，至少12项Azure服务在当晚22:00仍处于不可用状态，包括Azure Backup、Cosmos DB、SQL Database、Virtual Machines和Web Apps。",
+  "time": "2026-12-14 02:30",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3214594"
+ },
+ {
   "title": "越南股指VN指数上涨1%",
   "text": "越南股指VN指数上涨1%。",
   "time": "2026-12-14 02:25",
@@ -2084,19 +2098,5 @@
   "time": "2026-12-11 17:25",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3214249"
- },
- {
-  "title": "秘鲁央行首席经济学家Adrian Armas：厄尔尼诺展望恐怕会造成通胀回归目标",
-  "text": "秘鲁央行首席经济学家Adrian Armas：厄尔尼诺展望恐怕会造成通胀回归目标的时间被推后。",
-  "time": "2026-12-11 17:20",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3214247"
- },
- {
-  "title": "美国参议院围绕临时开支立法草案举行程序性投票，若能进入全体表决环节并获得通过，有",
-  "text": "美国参议院围绕临时开支立法草案举行程序性投票，若能进入全体表决环节并获得通过，有望允许美国政府有充足资金运作至2027年3月19日。",
-  "time": "2026-12-11 17:14",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3214246"
  }
 ]
