@@ -22,23 +22,46 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="apple-touch-icon" href="./favicon.svg">
 <link rel="manifest" href="./manifest.json">
-
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4401257427601930" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "今日金价是多少？", "acceptedAnswer": {"@type": "Answer", "text": "本页实时展示上海黄金交易所 Au99.99 等合约最新价，以及国际现货黄金（XAU/USD）折算人民币后的价格与国内溢价。数据每小时自动更新，页面每 60 秒检查一次新数据。"}}, {"@type": "Question", "name": "Au99.99 是什么？和 Au99.95 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "Au99.99 是上海黄金交易所纯度 99.99% 的现货黄金合约，单位元/克，是国内黄金现货最主要的基准报价。Au99.95 纯度为 99.95%，成交活跃度较低，两者价格通常相差很小。iAu99.99 是国际板合约，以人民币计价但面向国际投资者，可观察境内外价差。"}}, {"@type": "Question", "name": "国内溢价怎么算？为什么会是负数？", "acceptedAnswer": {"@type": "Answer", "text": "国内溢价 =（SGE Au99.99 元/克 − 国际金价折算元/克）÷ 国际金价折算元/克 × 100%。国际折算价 = XAU/USD × USD/CNY ÷ 31.1034768。溢价为正说明国内比国际贵，常见于实物需求旺盛或进口配额紧张；为负说明国内贴水，可能与人民币汇率预期、境内供给充裕或国际金价短期快速上涨有关。"}}, {"@type": "Question", "name": "一盎司黄金等于多少克？", "acceptedAnswer": {"@type": "Answer", "text": "金衡盎司（troy ounce）是国际贵金属计价单位，1 金衡盎司 = 31.1034768 克。注意它与日常用的常衡盎司（28.3495 克）不同。把国际金价换算成人民币每克，需要先乘以美元兑人民币汇率，再除以 31.1034768。"}}, {"@type": "Question", "name": "账户黄金和实物黄金有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "账户黄金（如 SGE 现货合约、银行积存金）不提取实物，交易便捷、买卖价差小；实物黄金（金条、金币、首饰）需额外考虑加工费、保管、鉴定与回购折价，实际买入成本通常显著高于交易所报价。"}}, {"@type": "Question", "name": "数据多久更新一次？非交易时段显示什么？", "acceptedAnswer": {"@type": "Answer", "text": "站点每小时抓取一次上海黄金交易所官方行情、国际现货金价与美元兑人民币汇率。非交易时段（夜间、周末、节假日）会显示最近一次有效报价，不会用空值或 0 填充。分时图展示的是最近一个交易时段采集到的价格序列。"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "金衡网", "url": "https://www.jinhengwang.cn/", "description": "实时黄金价格、上海黄金交易所行情、国际金价与国内溢价", "inLanguage": "zh-CN"}</script>
-<link rel="stylesheet" href="./site.css?v=202612151043">
-<script src="./common.js?v=202612151043"></script>
+<link rel="stylesheet" href="./site.css?v=202612151045">
+<script src="./common.js?v=202612151045"></script>
 </head>
 
 <body>
 <a class="skip-link" href="#main">跳转到主要内容</a>
-
+<div class="promo-bar" id="promoBar">
+  <div class="pb-in">
+    <span class="pb-badge"><svg class="ico" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a4 4 0 0 1 8 0c0 4 1.5 5 1.5 5h-11S6 12 6 8Z"/><path d="M8.5 16a1.6 1.6 0 0 0 3 0"/></svg> 会员</span>
+    <span class="pb-text">价格提醒工具（个人自用·内测中）:品种触价后邮件通知,每 30 分钟巡检</span>
+    <a class="pb-cta" href="./index.html#alerts">查看提醒工具</a>
+    <button class="pb-x" id="pbClose" type="button" aria-label="关闭公告"><svg class="ico" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+  </div>
+</div>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem("promo_hidden_until") > Date.now()) {
+      var el = document.getElementById("promoBar");
+      if (el) el.style.display = "none";
+      return;
+    }
+  } catch (e) {}
+  var x = document.getElementById("pbClose");
+  if (x) x.addEventListener("click", function () {
+    document.getElementById("promoBar").style.display = "none";
+    try { localStorage.setItem("promo_hidden_until", Date.now() + 864e5); } catch (e) {}
+  });
+})();
+</script>
 <div class="topbar"><div class="wrap">
   <div class="tb-l"><span class="live-dot"></span><span>数据源：上海黄金交易所 · 国际现货黄金 · 美元兑人民币</span></div>
   <div class="tb-r">
     <span id="genTime">数据生成：2026-12-15 10:43:31</span>
     <a href="./about.html">数据说明</a>
     <a class="tb-btn" href="./feedback.html"><svg class="ico" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3 6 7 5 7-5"/></svg> 留言反馈</a>
-    
+    <a class="tb-btn gold" href="./index.html#alerts">🔔 金市异动提醒</a>
   </div>
 </div></div>
 
@@ -141,7 +164,74 @@
     </div>
   </section>
 
-  
+    <section class="section" id="alerts">
+    <div class="section-head">
+      <div><div class="lbl">PRICE ALERTS · 邮件提醒服务</div><h2>金市异动,第一时间知道</h2>
+        <p>覆盖 SGE 合约、国内期货、国际现货、股指与能源共 40+ 品种,每 30 分钟自动巡检。近 30 个交易日,黄金出现 <b style="color:var(--gold-2)">9 次</b>单日波动超 1.5%——每一次,都可以让邮件先告诉你。</p></div>
+    </div>
+
+    <div class="plan-cards">
+      <div class="plan-card">
+        <div class="pk">价格提醒工具</div>
+        <div class="pv">个人自用 · 内测中</div>
+        <ul>
+          <li>✓ 3 条提醒规则</li>
+          <li>✓ 全部 40+ 品种</li>
+          <li>✓ 价格触发(高于/低于/等于)</li>
+          <li>✓ 每 30 分钟巡检</li>
+        </ul>
+        <a class="btn" href="#alertForm" style="width:100%">添加提醒规则</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="steps-row">
+        <div class="sr-item"><b>① 设规则</b><span>选择品种与触发价格</span></div>
+        <div class="sr-item"><b>② 填邮箱</b><span>填写接收提醒的邮箱地址</span></div>
+        <div class="sr-item"><b>③ 等通知</b><span>每 30 分钟巡检,触发后邮件提醒</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="alertForm">
+      <div class="card-head" style="margin-bottom:10px"><h3>设置提醒规则</h3>
+        <div class="chip-row"><span class="badge"><svg class="ico" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.2"/><path d="M10 6v4.3l2.8 1.8"/></svg> 每 30 分钟巡检</span><span class="chip" id="quotaChip">可设 3 条规则</span></div></div>
+      <div class="alert-type" id="alertTypeBox">
+        <a class="on" data-t="price">🎯 价格触发</a>
+        <a data-t="pct">📈 涨跌幅触发</a>
+      </div>
+      <div class="sym-multi" id="alertSymBox" aria-label="选择品种(可多选)"><a class="sp" data-v="Au99.99" title="点击选中/取消">黄金 Au99.99</a><a class="sp" data-v="Au99.95" title="点击选中/取消">黄金 Au99.95</a><a class="sp" data-v="Au100g" title="点击选中/取消">黄金100g Au100g</a><a class="sp" data-v="iAu99.99" title="点击选中/取消">国际板金 iAu99.99</a><a class="sp" data-v="Au(T+D)" title="点击选中/取消">黄金延期 Au(T+D)</a><a class="sp" data-v="mAu(T+D)" title="点击选中/取消">迷你金延期 mAu(T+D)</a><a class="sp" data-v="Ag99.99" title="点击选中/取消">白银 Ag99.99</a><a class="sp" data-v="Ag(T+D)" title="点击选中/取消">白银延期 Ag(T+D)</a><a class="sp" data-v="Pt99.95" title="点击选中/取消">铂金 Pt99.95</a><a class="sp" data-v="BRENT" title="点击选中/取消">布伦特原油</a><a class="sp" data-v="WTI" title="点击选中/取消">WTI原油</a><a class="sp" data-v="SC" title="点击选中/取消">上海原油</a><a class="sp" data-v="nf_AU0" title="点击选中/取消">沪金主力</a><a class="sp" data-v="nf_AG0" title="点击选中/取消">沪银主力</a><a class="sp" data-v="nf_CU0" title="点击选中/取消">沪铜主力</a><a class="sp" data-v="nf_AL0" title="点击选中/取消">沪铝主力</a><a class="sp" data-v="nf_ZN0" title="点击选中/取消">沪锌主力</a><a class="sp" data-v="nf_NI0" title="点击选中/取消">沪镍主力</a><a class="sp" data-v="nf_SN0" title="点击选中/取消">沪锡主力</a><a class="sp" data-v="nf_RB0" title="点击选中/取消">螺纹钢主力</a><a class="sp" data-v="nf_SC0" title="点击选中/取消">上海原油</a><a class="sp" data-v="nf_M0" title="点击选中/取消">豆粕主力</a><a class="sp" data-v="nf_I0" title="点击选中/取消">铁矿石主力</a><a class="sp" data-v="nf_C0" title="点击选中/取消">玉米主力</a><a class="sp" data-v="nf_CF0" title="点击选中/取消">棉花主力</a><a class="sp" data-v="sh000001" title="点击选中/取消">上证指数</a><a class="sp" data-v="sz399001" title="点击选中/取消">深证成指</a><a class="sp" data-v="sz399006" title="点击选中/取消">创业板指</a><a class="sp" data-v="int_hangseng" title="点击选中/取消">恒生指数</a><a class="sp" data-v="int_dji" title="点击选中/取消">道琼斯</a><a class="sp" data-v="int_nasdaq" title="点击选中/取消">纳斯达克</a><a class="sp" data-v="int_sp500" title="点击选中/取消">标普指数</a><a class="sp" data-v="hf_XAU" title="点击选中/取消">伦敦金</a><a class="sp" data-v="hf_XAG" title="点击选中/取消">伦敦银</a><a class="sp" data-v="hf_GC" title="点击选中/取消">COMEX黄金</a><a class="sp" data-v="hf_SI" title="点击选中/取消">COMEX白银</a><a class="sp" data-v="hf_OIL" title="点击选中/取消">布伦特原油</a><a class="sp" data-v="hf_CL" title="点击选中/取消">WTI原油</a><a class="sp" data-v="DINIW" title="点击选中/取消">美元指数</a></div>
+      <div class="hint" style="margin:4px 2px">可多选品种;每个品种将分别建立提醒规则。</div>
+      <div class="alert-row" id="rowPrice">
+        <select id="alertDir" aria-label="提醒方向"><option value="above">≥ 高于</option><option value="below">≤ 低于</option><option value="equal">= 等于</option></select>
+        <input id="alertVal" type="number" step="0.01" placeholder="目标价格" aria-label="目标价格">
+      </div>
+      <div class="alert-row" id="rowPct" style="display:none">
+        <select id="pctDir" aria-label="涨跌方向"><option value="up">📈 单日涨幅超过</option><option value="down">📉 单日跌幅超过</option></select>
+        <input id="pctVal" type="number" step="0.1" placeholder="如 2 表示 2%" aria-label="涨跌幅">
+      </div>
+      <div class="alert-row">
+        <input id="mailAddr" type="email" placeholder="接收邮箱" aria-label="接收邮箱" style="flex:1 1 180px">
+        <button class="btn" id="mailSubmit" type="button">保存提醒</button>
+      </div>
+      <div class="hint" id="mailNote">邮箱仅用于发送提醒,不公开;当日同一规则重复触发不重复发送。</div>
+      <button class="btn ghost" id="copyQuote" type="button" style="margin-top:4px"><svg class="ico" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10.5" height="10.5" rx="2"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-7A1.5 1.5 0 0 0 3 5.5v7A1.5 1.5 0 0 0 4.5 14H6"/></svg> 复制当前行情摘要</button>
+      <div style="margin-top:14px">
+        <div class="card-head" style="margin-bottom:8px"><h3 style="font-size:14px">我的提醒规则</h3><span class="chip" id="ruleCount">0 条</span></div>
+        <div id="ruleListBox" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" style="margin-bottom:10px"><h3>常见问题</h3></div>
+      <div class="faq-list">
+        <div class="faq"><b>Q:提醒规则怎么设置?</b><p>在下方选择品种、触发方向与价格,填写接收邮箱保存即可,无需注册账号。</p></div>
+        <div class="faq"><b>Q:邮件多久能送达?</b><p>行情每 30 分钟巡检一次,触发后 30 分钟内送达。</p></div>
+        <div class="faq"><b>Q:最多能设几条规则?</b><p>目前为个人自用内测阶段,每个邮箱最多 3 条价格触发规则。</p></div>
+        <div class="faq"><b>Q:如何退订?</b><p>回复任意提醒邮件即可退订;或在本页删除对应规则。</p></div>
+        <div class="faq"><b>Q:数据准确吗?</b><p>行情来源于上海黄金交易所公开数据与国际市场公开报价,每 30 分钟更新;提醒仅为信息通知,不构成投资建议。</p></div>
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="quotes">
     <div class="section-head">
@@ -257,7 +347,7 @@
   <section class="section" id="brands">
     <div class="section-head">
       <div><div class="lbl">STANDARD GOLD BARS · 标准金条</div><h1>标准金条企业名录</h1>
-        <p>上海黄金交易所可提供标准金条的签约精炼企业名录(共 12 家),名录以交易所官网公布为准。标准金条参考价随基准价自动更新。</p></div>
+        <p>上海黄金交易所可提供标准金条的签约精炼企业名录(共 12 家),名录以交易所官网公布为准。投资金条买卖参考价随基准价自动更新。</p></div>
       <div class="side">名录来源:上海黄金交易所公开信息</div>
     </div>
     <div class="card">
@@ -280,16 +370,16 @@
           <tr><td class="lbl">成都印钞有限公司</td><td>四川成都</td><td>造币企业</td><td>投资金条铸造</td></tr>
         </tbody>
       </table>
-      <div class="hint">名录为公开信息整理,签约企业名单与规格请以上海黄金交易所官网公布为准。标准金条由上述签约企业按交易所标准提供,具体规格与成色以各企业公告为准。</div>
+      <div class="hint">名录为公开信息整理,签约企业名单与规格请以上海黄金交易所官网公布为准。标准金条可通过上金所交易平台或上述企业柜台购买,回购规则以各企业公告为准。</div>
     </div>
     <div class="card">
-      <div class="card-head"><h3>标准金条参考价(随基准价联动)</h3>
+      <div class="card-head"><h3>投资金条买卖参考(随基准价联动)</h3>
         <div class="chip-row"><span class="chip">基准 = SGE Au99.99</span><span class="chip">参考估算</span></div></div>
       <table class="mega-table">
         <thead><tr><th>品类</th><th>参考价</th><th>口径</th></tr></thead>
         <tbody>
-          <tr><td class="lbl">标准金条参考价</td><td class="num strong">808.00 元/克</td><td>基准 +22 元/克(渠道加价参考)</td></tr>
-          <tr><td class="lbl">金条折算价</td><td class="num strong">779.00 元/克</td><td>基准 −5 ~ −10 元/克折价(估算口径)</td></tr>
+          <tr><td class="lbl">标准金条买入</td><td class="num strong">808.00 元/克</td><td>基准 +22 元/克(企业柜台升水)</td></tr>
+          <tr><td class="lbl">金条回购</td><td class="num strong">779.00 元/克</td><td>基准 −5 ~ −10 元/克折价,验重+损耗费</td></tr>
           <tr><td class="lbl">18K 彩金(含 75% 金)</td><td class="num strong">749.50 元/克</td><td>金价 × 75% + 工艺费,工费另计</td></tr>
           <tr><td class="lbl">铂金 Pt950 首饰</td><td class="num strong">496.78 元/克</td><td>SGE 铂金基准 +180 元/克首饰溢价</td></tr>
           <tr><td class="lbl">银饰 Ag999</td><td class="num strong">12.55 元/克</td><td>银料价 +2.2 元/克工费,按件定价差异大</td></tr>
@@ -626,7 +716,7 @@
     </div>
   </section>
 
-  
+  <div class="ad-slot" aria-label="广告位"></div>
 
 </div><aside class="portal-r">
   <div class="pmod"><div class="pmod-h">实时快讯<a class="more" href="./news.html">更多 »</a></div>
@@ -639,7 +729,7 @@
     <div class="pmod-b"><ul class="mini-list"><li><a href="./academy.html#glossary"><b>国内溢价</b> SGE 现货价相对「国际金价折算人民币」的偏离百分比。为正说明国内比国际贵，常见…</a></li><li><a href="./academy.html#glossary"><b>递延费</b> Au(T+D) 等延期合约的特有成本：多空失衡时一方每日向另一方支付的费用，方向…</a></li><li><a href="./academy.html#glossary"><b>T+D 延期</b> 上海黄金交易所的黄金延期交收合约，可多空双向、带保证金杠杆，是国内黄金投机最主流…</a></li><li><a href="./academy.html#glossary"><b>基础金价</b> 通常指 SGE Au99.99 等现货基准报价，是投资金条、积存金与首饰定价的锚…</a></li><li><a href="./academy.html#glossary"><b>工费 / 佣金</b> 实物金的加工与品牌溢价，按元/克或按件收取。投资金条约 +8~15 元/克，足金…</a></li><li><a href="./academy.html#glossary"><b>升水 / 贴水</b> 升水指某市场价格高于基准（如国内溢价）；贴水指低于基准。用于描述境内外、期现、远…</a></li><li><a href="./academy.html#glossary"><b>K 金</b> 黄金与其他金属的合金，数字代表含金量：18K≈75%、14K≈58.3%、9K≈…</a></li><li><a href="./academy.html#glossary"><b>3D 硬金</b> 电铸工艺制成的足金（99.9%），硬度高、造型立体，但按「一口价」卖、克单价远高…</a></li></ul></div></div>
 </aside></div>
 
-  
+  <div class="ad-slot" aria-label="广告位"></div>
 
 </div>
 <footer class="site">
@@ -685,6 +775,6 @@
 <script src="./vendor/chart.umd.min.js"></script>
 <script src="./vendor/chartjs-chart-financial.umd.min.js"></script>
 <script src="./ads.js"></script>
-<script src="./app.js?v=202612151043"></script>
+<script src="./app.js?v=202612151045"></script>
 </body>
 </html>

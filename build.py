@@ -88,7 +88,7 @@ except Exception:
     BRANDS = {"brands_gold": [], "gem_note": ""}  # 站长接收邮箱:填写后邮件订阅按钮将唤起邮件客户端预填订阅信息
 
 # 备案期间合规开关:True=收起收费入口与广告(个人非经营形态);备案通过后改 False 重建即完整恢复
-COMPLIANCE_MODE = True
+COMPLIANCE_MODE = False  # 2026-12-15 备案全部通过，用户确认恢复完整功能（含收费与广告）
 ADSENSE_LOADER_REAL = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4401257427601930" crossorigin="anonymous"></script>'
 # AdSense 网站代码 — 合规模式下不注入
 ADSENSE_LOADER = '' if COMPLIANCE_MODE else ADSENSE_LOADER_REAL
