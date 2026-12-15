@@ -2027,7 +2027,7 @@ def footer_html():
     所有内容仅供信息参考，不构成任何投资建议、要约或交易依据。黄金价格波动较大，投资需自行判断并承担风险。<br>
     数据更新：每 30 分钟自动抓取 · 浏览器每 60 秒检查更新 · 非交易时段显示最近一次有效报价 · 快讯来自华尔街见闻公开流<br>
     © 2026 金衡网 · 本站为个人自建的行情信息整理页面,内容仅供参考,不构成投资建议。<br>
-    <span class="beian"><a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow">京ICP备2026081714号-2</a></span>
+    <span class="beian"><a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow">京ICP备2026081714号-2</a> · <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010502064729" target="_blank" rel="nofollow">京公网安备11010502064729号</a></span>
   </div>
 </footer>
 <button class="back-top" id="backTop" type="button" aria-label="返回顶部">{ico("up",20)}</button>
