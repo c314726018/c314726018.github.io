@@ -1,10 +1,24 @@
 [
  {
+  "title": "字节跳动CEO梁汝波：视频生成占字节所有生成token比例为1.4%",
+  "text": "在2026火山引擎原动力大会，字节跳动CEO梁汝波回应此前备受关注的“视频生成消耗高”的问题。他表示，字节跳动所有生成的Token中，视频生成Token占比是1.4%。“我不知道是不是对于很多人来说都很意外，它的比例其实是很低的。”",
+  "time": "2026-12-16 02:48",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3215940"
+ },
+ {
   "title": "截至早盘收盘，日经225指数跌1.2%，东证指数跌1.4%",
   "text": "截至早盘收盘，日经225指数跌1.2%，东证指数跌1.4%。",
   "time": "2026-12-16 02:33",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3215937"
+ },
+ {
+  "title": "中国央行1000亿元人民币1个月国库现金定期存款中标利率1.3%，与前次持平",
+  "text": "中国央行1000亿元人民币1个月国库现金定期存款中标利率1.3%，与前次持平。",
+  "time": "2026-12-16 02:33",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3215936"
  },
  {
   "title": "中国央行1000亿元人民币1个月国库现金定期存款中标利率1.3%",
@@ -2084,19 +2098,5 @@
   "time": "2026-12-15 11:30",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3215591"
- },
- {
-  "title": "OpenAI将向美国政府提议成立新的侧重AI事务的联邦机构",
-  "text": "OpenAI将向美国政府提议成立新的侧重AI事务的联邦机构。（Axios）",
-  "time": "2026-12-15 11:24",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3215590"
- },
- {
-  "title": "OpenAI将向美国提议设立新的AI联邦机构",
-  "text": "OpenAI将向美国提议设立新的AI联邦机构。（Axios）",
-  "time": "2026-12-15 11:24",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3215590"
  }
 ]
