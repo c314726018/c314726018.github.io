@@ -1,10 +1,38 @@
 [
  {
+  "title": "在发生黑客入侵事件后，Anthropic暂停了与Mercor的合作",
+  "text": "在发生黑客入侵事件后，Anthropic暂停了与Mercor的合作。（福布斯）",
+  "time": "2026-12-17 02:43",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3216575"
+ },
+ {
+  "title": "美国FAA：多座机场可能实施地面停飞措施并出现航班延误",
+  "text": "美国FAA：多座机场可能实施地面停飞措施并出现航班延误。",
+  "time": "2026-12-17 02:40",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3216574"
+ },
+ {
+  "title": "马斯克否认了SpaceX与博通合作研发自有芯片的报道",
+  "text": "马斯克否认了SpaceX与博通合作研发自有芯片的报道。",
+  "time": "2026-12-17 02:39",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3216573"
+ },
+ {
   "title": "上海钢联发布数据显示，今日MMLC电池级碳酸锂（早盘）中间价报90850元/吨，",
   "text": "上海钢联发布数据显示，今日MMLC电池级碳酸锂（早盘）中间价报90850元/吨，较上日16:30价格上涨1950元/吨。",
   "time": "2026-12-17 02:31",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3216571"
+ },
+ {
+  "title": "截至早盘收盘，日经225指数涨2.6%，东证指数涨1.5%",
+  "text": "截至早盘收盘，日经225指数涨2.6%，东证指数涨1.5%。",
+  "time": "2026-12-17 02:31",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3216578"
  },
  {
   "title": "阿里Qoder获评Forrester AI Coding报告领导者，斩获11项最高分",
@@ -2070,33 +2098,5 @@
   "time": "2026-12-16 13:13",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3216265"
- },
- {
-  "title": "AppLovin美股盘前涨幅收窄至1.5%，公司此前拟以每股27.50美元收购C",
-  "text": "AppLovin美股盘前涨幅收窄至1.5%，公司此前拟以每股27.50美元收购Criteo。",
-  "time": "2026-12-16 13:09",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3216264"
- },
- {
-  "title": "沙特财富基金将EA并入Savvy，打造游戏巨头",
-  "text": "沙特财富基金将EA并入Savvy，打造游戏巨头。（彭博）",
-  "time": "2026-12-16 13:03",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3216263"
- },
- {
-  "title": "报道：Databricks以2360亿美元估值融资40亿美元",
-  "text": "据《华尔街日报》援引软件初创公司Databricks Inc.报道，该公司筹集了40亿美元资金，估值达到2360亿美元。这笔交易使Databricks成为估值最高的初创企业之一。此次融资定价使Databricks的估值较8月上一轮私募融资时的1900亿美元高出逾20%。《华尔街日报》称，本轮融资由TPG、Clearlake、摩根资产管理和T. Rowe Price领投。",
-  "time": "2026-12-16 13:02",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3216262"
- },
- {
-  "title": "数据及人工智能公司Databricks正以2360亿美元估值融资40亿美元",
-  "text": "数据及人工智能公司Databricks正以2360亿美元估值融资40亿美元。（华尔街日报）",
-  "time": "2026-12-16 13:02",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3216262"
  }
 ]
