@@ -497,6 +497,13 @@
   "uri": "https://wallstreetcn.com/livenews/3218554"
  },
  {
+  "title": "亚马逊改变封堵策略，与Instinct达成首份AI购物协议",
+  "text": "亚马逊正式宣布与个人AI（人工智能）助手初创公司 Instinct 达成合作，首次向第三方 AI 智能体开放其商品推荐系统。这标志着亚马逊在AI代理（Agentic AI）生态策略上的重大转向。\n\n此前，亚马逊曾严格封锁Meta Platforms的Muse，并起诉了Perplexity。此次合作基于亚马逊的“购物模型上下文协议”（Shopping MCP），允许Instinct用户通过iMessage和RCS获取亚马逊的商品推荐。",
+  "time": "2026-12-21 14:00",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3218553"
+ },
+ {
   "title": "亚马逊正式宣布与个人AI（人工智能）助手初创公司 Instinct 达成合作，首",
   "text": "亚马逊正式宣布与个人AI（人工智能）助手初创公司 Instinct 达成合作，首次向第三方 AI 智能体开放其商品推荐系统。\n\n这标志着亚马逊在AI代理（Agentic AI）生态策略上的重大转向。\n\n此前，亚马逊曾严格封锁Meta Platforms的Muse，并起诉了Perplexity。此次合作基于亚马逊的“购物模型上下文协议”（Shopping MCP），允许Instinct用户通过iMessage和RCS获取亚马逊的商品推荐。\n\n然而，亚马逊依然死守核心商业底线：交易环节与广告展示权必须回流至亚马逊平台，Instinct无法直接完成代客下单。",
   "time": "2026-12-21 14:00",
@@ -2091,12 +2098,5 @@
   "time": "2026-12-21 01:00",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3218162"
- },
- {
-  "title": "澳大利亚11月私营企业贷款同比 8%，前值 8.1%",
-  "text": "澳大利亚11月私营企业贷款同比 8%，前值 8.1%。",
-  "time": "2026-12-21 00:30",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3218156"
  }
 ]
