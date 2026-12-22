@@ -1,7 +1,7 @@
 [
  {
   "title": "月之暗面发布首个Flash模型Kimi K3.2 Flash",
-  "text": "月之暗面发文称，这是我们第一次尝试做Flash模型，努力在速度、成本和性能三者之间达到更好的平衡。Kimi K3.2 Flash  拥有 100 万 tokens 上下文，原生支持图片和视频输入。基准测试显示，K3.2 Flash 在代码、推理和 Agent 任务上均有不错的表现。今天起，Kimi K3.2 Flash 将陆续上线最新版 Kimi Work、Kimi Code、Kimi.com 和 Kimi app，预计 24 小时内可以覆盖全量用户。Kimi K3.2 Flash 将通过 Kimi API 开放，价格为每百万 token 输入 2 元，输出 8 元，命中缓存的输入 0.04 元，仅为输入价格的 2%。",
+  "text": "月之暗面发文称，这是我们第一次尝试做Flash模型，努力在速度、成本和性能三者之间达到更好的平衡。Kimi K3.2 Flash  拥有 100 万 tokens 上下文，原生支持图片和视频输入。基准测试显示，K3.2 Flash 在代码、推理和 Agent 任务上均有不错的表现。",
   "time": "2026-12-22 02:20",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3218780"
