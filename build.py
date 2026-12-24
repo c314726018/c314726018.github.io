@@ -1071,7 +1071,7 @@ main{counter-reset:secno}
 @media(max-width:720px){.core-cards{grid-template-columns:1fr 1fr}.fuel-adjust{grid-template-columns:1fr}}
 @media(max-width:420px){.core-cards{grid-template-columns:1fr}}
 
-.plan-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3);margin:16px 0}
+.plan-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-3);margin:16px 0}
 .plan-card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:var(--s-4);position:relative;transition:.15s}
 .plan-card.featured{border-color:var(--gold-2);box-shadow:0 4px 24px rgba(184,134,11,.12)}
 .plan-card .hot{position:absolute;top:-10px;right:14px;background:var(--gold);color:var(--on-gold);font-size:0.6875rem;padding:2px var(--s-2);border-radius:var(--r-pill)}
@@ -2072,7 +2072,7 @@ def promo_bar():
     <span class="pb-badge">__ICO_BELL__ 会员</span>
     <span class="pb-text">价格提醒会员:不限规则条数 + 涨跌幅触发,品种触价后邮件通知</span>
     <a class="pb-cta" href="./index.html#alerts">免费试用</a>
-    <a class="pb-cta" href="__AFDIAN_LINK__" target="_blank" rel="noopener">开通会员</a>
+    <a class="pb-cta" data-afdian="1" href="__AFDIAN_LINK__" target="_blank" rel="noopener">开通会员</a>
     <button class="pb-x" id="pbClose" type="button" aria-label="关闭公告">__ICO_CLOSE__</button>
   </div>
 </div>
@@ -2630,29 +2630,18 @@ def page_index(data):
     </div>
 
     <div class="plan-cards">
-      <div class="plan-card">
-        <div class="pk">免费版 · 价格提醒</div>
-        <div class="pv">¥0 <span style="font-size:13px;font-weight:500;color:var(--sub)">/ 永久</span></div>
-        <ul>
-          <li>✓ 3 条提醒规则</li>
-          <li>✓ 全部 40+ 品种</li>
-          <li>✓ 价格触发(高于/低于/等于)</li>
-          <li>✓ 每 30 分钟巡检</li>
-        </ul>
-        <a class="btn ghost" href="#alertForm" style="width:100%">添加提醒规则</a>
-      </div>
       <div class="plan-card featured">
-        <span class="hot">推荐</span>
-        <div class="pk">会员版 · 爱发电按月赞助</div>
-        <div class="pv">不限条数 <span style="font-size:13px;font-weight:500;color:var(--sub)">+ 涨跌幅触发</span></div>
+        <div class="pk">价格提醒会员 · 爱发电按月赞助</div>
+        <div class="pv">不限条数 <span style="font-size:13px;font-weight:500;color:var(--sub)">+ 价格触发 + 涨跌幅触发</span></div>
         <ul>
-          <li>✓ 提醒规则不限 3 条上限</li>
-          <li>✓ 涨跌幅触发(单日涨超 / 跌超)</li>
-          <li>✓ 全部 40+ 品种</li>
-          <li>✓ 邮件触发后 30 分钟内送达</li>
+          <li>✓ 提醒规则不限条数</li>
+          <li>✓ 价格触发(高于 / 低于 / 等于) + 涨跌幅触发(单日涨超 / 跌超)</li>
+          <li>✓ 全部 40+ 品种，每 30 分钟自动巡检</li>
+          <li>✓ 触发后 30 分钟内邮件送达，当日同规则不重复发</li>
+          <li>✓ 爱发电付款后自动开通，到期自动失效，无需人工</li>
         </ul>
-        <a class="btn" href="{AFDIAN_LINK}" target="_blank" rel="noopener" style="width:100%">前往爱发电开通</a>
-        <div class="hint" style="margin-top:8px;font-size:0.6875rem">赞助后请将订单号 + 接收邮箱发至 314726018@qq.com 人工开通</div>
+        <div class="hint" style="margin:0 0 12px">请先在下方「设置提醒规则」里填写接收邮箱，再点开通；邮箱会自动带入爱发电订单，付款后即自动生效。</div>
+        <a class="btn" data-afdian="1" href="{AFDIAN_LINK}" target="_blank" rel="noopener" style="width:100%">前往爱发电开通</a>
       </div>
     </div>
 
@@ -2666,7 +2655,7 @@ def page_index(data):
 
     <div class="card" id="alertForm">
       <div class="card-head" style="margin-bottom:10px"><h3>设置提醒规则</h3>
-        <div class="chip-row"><span class="badge">{ico("clock",13)} 每 30 分钟巡检</span><span class="chip" id="quotaChip">可设 3 条规则</span></div></div>
+        <div class="chip-row"><span class="badge">{ico("clock",13)} 每 30 分钟巡检</span><span class="chip" id="quotaChip">会员不限条数</span></div></div>
       <div class="alert-type" id="alertTypeBox">
         <a class="on" data-t="price">🎯 价格触发</a>
         <a data-t="pct">📈 涨跌幅触发</a>
@@ -2698,7 +2687,7 @@ def page_index(data):
       <div class="faq-list">
         <div class="faq"><b>Q:提醒规则怎么设置?</b><p>在下方选择品种、触发方向与价格,填写接收邮箱保存即可,无需注册账号。</p></div>
         <div class="faq"><b>Q:邮件多久能送达?</b><p>行情每 30 分钟巡检一次,触发后 30 分钟内送达。</p></div>
-        <div class="faq"><b>Q:最多能设几条规则?</b><p>免费版每个邮箱最多 3 条价格触发规则；爱发电开通会员后不限条数，并解锁涨跌幅触发。赞助后请将订单号与接收邮箱发至 314726018@qq.com 人工开通。</p></div>
+        <div class="faq"><b>Q:怎么开通、规则有上限吗?</b><p>价格提醒为会员功能，在爱发电按月赞助后自动开通，不限规则条数，并支持价格与涨跌幅两种触发。开通时请把接收提醒的邮箱填在下方表单中，系统会自动带入爱发电订单，付款后无需人工操作。</p></div>
         <div class="faq"><b>Q:如何退订?</b><p>回复任意提醒邮件即可退订;或在本页删除对应规则。</p></div>
         <div class="faq"><b>Q:数据准确吗?</b><p>行情来源于上海黄金交易所公开数据与国际市场公开报价,每 30 分钟更新;提醒仅为信息通知,不构成投资建议。</p></div>
       </div>
@@ -4353,14 +4342,10 @@ def apply_static_compliance():
     app = _read_backup("app.js")
     pairs = [
         ('暂无本地规则;提交订阅后此处展示,可随时删除。', '暂无本地规则;保存后此处展示,可随时删除。'),
-        ('"免费版:已达 " + FREE_LIMIT + " 条上限(会员解锁更多)"', '"已达 " + FREE_LIMIT + " 条规则上限"'),
-        ('"免费版:" + rs.length + "/" + FREE_LIMIT + " 条"', '"提醒规则 " + rs.length + "/" + FREE_LIMIT + " 条"'),
-        ('"免费版上限 " + FREE_LIMIT + " 条规则。升级会员可解锁 10 条以上,并支持涨跌幅触发。"',
-         '"提醒规则上限 " + FREE_LIMIT + " 条,请先删除不用的规则。"'),
         ("'邮件订阅通道即将开放。'", "'邮件提醒通道整理中,请稍后再试。'"),
-        ("""'已保存涨跌幅规则(本地)。该类型为会员功能——<a href="https://afdian.com/order/create?plan_id=b5f89634ff6b11f18db4525400c8052f&product_type=0&remark=&affiliate_code=" target="_blank" rel="noopener" style="color:var(--gold-2)">爱发电开通会员</a>后回复订单号+邮箱至 314726018@qq.com 人工开通,开通前引擎按价格提醒处理。'""",
+        ("'已保存涨跌幅规则(本地)。请先在下方填写接收邮箱，再<a href=\"' + AFDIAN_LINK + '\" data-afdian=\"1\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--gold-2)\">开通会员</a>，邮箱会自动带入订单，付款后自动生效。'",
          "'已保存涨跌幅规则(本地)。该类型目前处于内测阶段,引擎暂按价格提醒处理。'"),
-        ("'已保存规则(本地)。已唤起邮件客户端,请点击发送完成订阅;开通后触发时 30 分钟内自动送达。'",
+        ("'已保存规则(本地)。请点击发送完成订阅，并在爱发电开通会员；开通自动生效后触发时 30 分钟内邮件送达。'",
          "'已保存规则(本地)。已唤起邮件客户端,请点击发送完成登记;触发时 30 分钟内自动送达。'"),
         (r'"订阅类型:邮件价格提醒\n品种("', r'"登记类型:邮件价格提醒\n品种("'),
         ('"【金衡网】邮件提醒订阅 - "', '"【金衡网】邮件提醒登记 - "'),

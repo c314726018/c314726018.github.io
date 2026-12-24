@@ -65,6 +65,12 @@ jobs:
             echo "::error::服务器同步 3 次均失败(常见于 sshd 限流)；数据仍会提交，Pages 不受影响。"
             exit 1
           fi
+      - name: 同步爱发电会员（自动开通/到期失效）
+        env:
+          AFDIAN_USER_ID: ${{ secrets.AFDIAN_USER_ID }}
+          AFDIAN_TOKEN: ${{ secrets.AFDIAN_TOKEN }}
+          AFDIAN_PLAN_ID: b5f89634ff6b11f18db4525400c8052f
+        run: python afdian_sync.py || echo "会员同步失败(不影响构建)"
       - name: 邮件提醒比对与发信
         env:
           MAIL_USER: ${{ secrets.MAIL_USER }}

@@ -499,7 +499,8 @@
     });
 
     // 本地规则列表(localStorage)
-    var FREE_LIMIT = 3;
+    // 纯会员制：规则条数不设上限，由服务端爱发电会员名单鉴权
+    var AFDIAN_LINK = "https://afdian.com/order/create?plan_id=b5f89634ff6b11f18db4525400c8052f&product_type=0&remark=&affiliate_code=";
     function myRules() {
       try { return JSON.parse(localStorage.getItem("alertRules") || "[]"); } catch (e) { return []; }
     }
@@ -522,9 +523,28 @@
         });
       });
       var q = $("#quotaChip");
-      if (q) q.textContent = rs.length >= FREE_LIMIT ? "免费版:已达 " + FREE_LIMIT + " 条上限(会员解锁更多)" : "免费版:" + rs.length + "/" + FREE_LIMIT + " 条";
+      if (q) q.textContent = "已保存 " + rs.length + " 条 · 会员不限条数";
     }
     renderRules();
+
+    // 爱发电开通：自动把接收邮箱带入订单备注，付款后 CI 自动开通会员
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest && e.target.closest("[data-afdian]");
+      if (!a) return;
+      e.preventDefault();
+      var inp = $("#mailAddr");
+      if (!inp) { window.open(AFDIAN_LINK, "_blank", "noopener"); return; }
+      var addr = (inp.value || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr)) {
+        alert("请先在「设置提醒规则」里填写接收邮箱，再开通会员（邮箱会自动带入订单）");
+        var form = $("#alertForm");
+        if (form && form.scrollIntoView) form.scrollIntoView({ behavior: "smooth" });
+        setTimeout(function () { inp.focus(); }, 400);
+        return;
+      }
+      var url = AFDIAN_LINK.replace(/([?&]remark=)[^&]*/, "$1" + encodeURIComponent(addr));
+      window.open(url, "_blank", "noopener");
+    });
 
     var ms = $("#mailSubmit");
     if (ms) ms.addEventListener("click", function () {
@@ -537,8 +557,6 @@
       if (addr.indexOf("@") < 0 || addr.indexOf(".") < 0) { alert("请填写有效的接收邮箱"); return; }
 
       var rs = myRules();
-      if (rs.length >= FREE_LIMIT) { alert("免费版上限 " + FREE_LIMIT + " 条规则。升级会员可解锁 10 条以上,并支持涨跌幅触发。"); return; }
-
       var boxMail = DATA && DATA.alert_mail;
       if (!boxMail) {
         if (note) note.innerHTML = '邮件订阅通道即将开放。';
@@ -555,14 +573,14 @@
         dirTxt = pdir === "up" ? "涨幅超过" : "跌幅超过";
         subjectTail = dirTxt + " " + pv + "%";
         bodyExtra = "触发类型:涨跌幅\n方向:" + dirTxt + "\n阈值:" + pv + "%\n";
-        if (note) note.innerHTML = '已保存涨跌幅规则(本地)。该类型为会员功能——<a href="#alerts" style="color:var(--gold-2)">购买会员</a>后回复订单号+邮箱即可人工开通,开通前引擎按价格提醒处理。';
+        if (note) note.innerHTML = '已保存涨跌幅规则(本地)。请先在下方填写接收邮箱，再<a href="' + AFDIAN_LINK + '" data-afdian="1" target="_blank" rel="noopener" style="color:var(--gold-2)">开通会员</a>，邮箱会自动带入订单，付款后自动生效。';
       } else {
         if (!val) { alert("请先填写目标价格"); return; }
         rule.dir = dir; rule.val = val;
         dirTxt = dir === "above" ? "高于" : dir === "below" ? "低于" : "等于";
         subjectTail = dirTxt + " " + val;
         bodyExtra = "触发类型:价格\n方向:" + dirTxt + "\n目标价:" + val + "\n";
-        if (note) note.innerHTML = '已保存规则(本地)。已唤起邮件客户端,请点击发送完成订阅;开通后触发时 30 分钟内自动送达。';
+        if (note) note.innerHTML = '已保存规则(本地)。请点击发送完成订阅，并在爱发电开通会员；开通自动生效后触发时 30 分钟内邮件送达。';
       }
 
       saveRules(rs); renderRules();

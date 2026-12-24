@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """邮件提醒引擎:读 ALERT_RULES(JSON,GitHub Secrets)比对最新行情,触发即发信。
+纯会员制：会员名单来自 afdian_sync.py 自动同步的 members.json（到期自动失效）。
 state(alerts_state.json)记录每条规则当日已发标记,防重复。规则 hash 不含邮箱明文。"""
 import base64
 import hashlib
@@ -13,6 +14,7 @@ from datetime import date
 BASE = os.path.dirname(os.path.abspath(__file__))
 STATE_PATH = os.path.join(BASE, "alerts_state.json")
 DATA_PATH = os.path.join(BASE, "docs", "data.json")
+MEMBERS_PATH = os.path.join(BASE, "members.json")
 
 MAIL_USER = os.environ.get("MAIL_USER", "")
 MAIL_PASS = os.environ.get("MAIL_PASS", "")
@@ -84,10 +86,14 @@ def main():
         print("[alerts] 无订阅规则(state 已初始化)")
         return
 
-    # 会员白名单(GitHub Secrets: ALERT_MEMBERS,逗号分隔邮箱);非会员免费 3 条,不支持涨跌幅触发
-    members = [m.strip().lower() for m in (os.environ.get("ALERT_MEMBERS") or "").split(",") if m.strip()]
-    FREE_LIMIT = 3
-    free_counts = {}
+    # 会员名单：爱发电自动同步的 members.json（含到期时间）+ 兼容手动白名单 ALERT_MEMBERS
+    # 纯会员制：已取消免费额度，未开通会员的规则一律不执行
+    members = set(m.strip().lower() for m in (os.environ.get("ALERT_MEMBERS") or "").split(",") if m.strip())
+    try:
+        with open(MEMBERS_PATH, encoding="utf-8") as f:
+            members.update(k.strip().lower() for k in (json.load(f).get("members") or {}))
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        pass
 
     with open(DATA_PATH, encoding="utf-8") as f:
         data = json.load(f)
@@ -108,18 +114,12 @@ def main():
             continue  # 今日已发,防重复
 
         is_member = em in members
-        n = free_counts.get(em, 0)
-        if not is_member and n >= FREE_LIMIT:
-            if not free_counts.get(em + "_notified"):
-                print(f"[alerts] {em[:3]}*** 免费版上限 {FREE_LIMIT} 条,多余规则跳过(升级会员解锁)")
-                free_counts[em + "_notified"] = True
+        if not is_member:
+            print(f"[alerts] {em[:3]}*** 未开通会员，规则跳过")
             continue
         rtype = rule.get("type") or "price"
 
         if rtype == "pct":
-            if not is_member:
-                print(f"[alerts] 涨跌幅触发为会员功能,{em[:3]}*** 跳过该规则")
-                continue
             pct_dir = rule.get("dir", "up")
             pct = rule.get("pct")
             last, prev, unit = latest_quote(data, symbol)
@@ -165,8 +165,6 @@ def main():
             send_mail(email, subject, body)
             sent += 1
             state[rh] = today
-            if not is_member:
-                free_counts[em] = free_counts.get(em, 0) + 1
             print(f"[alerts] 已发送 {symbol} → {email[:3]}***")
         except Exception as e:
             print(f"[alerts] 发信失败 {rh}: {e}")
