@@ -180,6 +180,22 @@
       });
     }
 
+    var clock = document.getElementById("tbClock");
+    if (clock) {
+      var fmtClock = function () {
+        try {
+          clock.textContent = "东八区 " + new Intl.DateTimeFormat("zh-CN", {
+            timeZone: "Asia/Shanghai", hour12: false,
+            hour: "2-digit", minute: "2-digit", second: "2-digit"
+          }).format(new Date());
+        } catch (e) {
+          clock.textContent = "东八区 " + new Date(Date.now() + 8 * 3600000).toISOString().slice(11, 19);
+        }
+      };
+      fmtClock();
+      setInterval(fmtClock, 1000);
+    }
+
     var copy = document.getElementById("copyQuote"), note = document.getElementById("copyNote");
     if (copy && note) {
       var original = note.textContent;

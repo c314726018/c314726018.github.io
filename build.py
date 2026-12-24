@@ -308,6 +308,12 @@ td a,td>a{min-height:var(--tap);display:inline-flex;align-items:center}
 .topbar .tb-r{margin-left:auto;display:flex;align-items:center;gap:var(--s-3)}
 /* 顶栏右侧统一行高与基线：纯文字(数据生成/数据说明)与胶囊按钮垂直对齐 */
 .topbar .tb-r>span,.topbar .tb-r>a{line-height:20px;display:inline-flex;align-items:center}
+.tb-clock{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";color:#dbe4f2;white-space:nowrap;letter-spacing:.3px}
+@media(max-width:640px){.topbar .tb-r>span.tb-clock{display:none}}
+.brand-digest{margin-top:12px;padding:10px 14px;border-left:3px solid var(--gold-2);
+  background:var(--gold-soft);border-radius:0 var(--r-sm) var(--r-sm) 0;
+  color:var(--ink-2);font-size:0.8125rem;line-height:1.85;max-width:960px}
+.brand-digest b{color:var(--gold-ink);font-weight:700}
 .topbar a{color:#dbe4f2}
 .topbar a:hover{color:var(--gold-2)}
 
@@ -1330,6 +1336,7 @@ def topbar_html(data):
     return f"""<div class="topbar"><div class="wrap">
   <div class="tb-l"><span class="live-dot"></span><span>数据源：上海黄金交易所 · 国际现货黄金 · 美元兑人民币</span></div>
   <div class="tb-r">
+    <span class="tb-clock" id="tbClock" aria-label="东八区实时时钟">东八区 --:--:--</span>
     <span id="genTime">数据生成：{esc(data.get('generated_at') or '—')}</span>
     <a href="./about.html">数据说明</a>
     <a class="tb-btn" href="./feedback.html">{ico("mail",15)} 留言反馈</a>
@@ -2542,6 +2549,23 @@ def page_index(data):
                 f'<td class="num">{_chg_txt}</td>'
                 f'<td class="num">{fmt(_rec)}</td>'
                 f'<td class="num">{fmt(_bar_b)}</td></tr>')
+    # 金饰价解读(构建期按真实挂牌价与 SGE 基准价生成,不编造昨日涨跌)
+    _real_prices = [(x.get("name"), x.get("price")) for x in (_real.get("brands") or [])
+                    if isinstance(x.get("price"), (int, float)) and x.get("price") > 0]
+    if _real_prices:
+        _hi = max(_real_prices, key=lambda t: t[1])
+        _lo = min(_real_prices, key=lambda t: t[1])
+        _dg = (f'今日 <b>{len(_real_prices)} 家</b>品牌足金挂牌价 <b>{fmt(_lo[1])}–{fmt(_hi[1])} 元/克</b>，'
+               f'最高 {esc(_hi[0])} {fmt(_hi[1])} 元/克，最低 {esc(_lo[0])} {fmt(_lo[1])} 元/克。')
+        if _au_base_price and _au_base_price > 0:
+            _dlo, _dhi = _lo[1] - _au_base_price, _hi[1] - _au_base_price
+            _plo, _phi = _dlo / _au_base_price * 100, _dhi / _au_base_price * 100
+            _dg += (f'对照上金所 Au99.99 基准价 <b>{fmt(_au_base_price)} 元/克</b>，'
+                    f'品牌溢价约 <b>{fmt(_dlo)}–{fmt(_dhi)} 元/克</b>（{fmt(_plo, 1)}%–{fmt(_phi, 1)}%）。')
+        _dg += '挂牌价不含工费，各品牌报价时间与门店成交价略有差异。'
+        _brand_digest = f'<div class="brand-digest">{_dg}</div>'
+    else:
+        _brand_digest = ""
     _bar_prem = BRANDS.get("gold_bar_premium") or 22
     bar_p = fmt(_au_base_price + _bar_prem) if _au_base_price else "—"
     bar_prem = _bar_prem
@@ -2908,6 +2932,7 @@ def page_index(data):
         <thead><tr><th>品牌</th><th>今日足金挂牌价</th><th colspan="3">报价时间</th><th>铂金挂牌价</th></tr></thead>
         <tbody>{brand_rows}</tbody>
       </table>
+      {_brand_digest}
       <div class="phys-note">{_BRAND_NOTE}</div>
     </div>
   </section>
