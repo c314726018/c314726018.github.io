@@ -15,6 +15,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 STATE_PATH = os.path.join(BASE, "alerts_state.json")
 DATA_PATH = os.path.join(BASE, "docs", "data.json")
 MEMBERS_PATH = os.path.join(BASE, "members.json")
+RULES_PATH = os.path.join(BASE, "rules.json")
 
 MAIL_USER = os.environ.get("MAIL_USER", "")
 MAIL_PASS = os.environ.get("MAIL_PASS", "")
@@ -51,7 +52,7 @@ def latest_price(data, symbol):
     last, _, _ = latest_quote(data, symbol)
     return last
 def rule_hash(rule):
-    raw = "|".join(str(rule.get(k, "")) for k in ("email", "symbol", "dir", "target"))
+    raw = "|".join(str(rule.get(k, "")) for k in ("email", "symbol", "type", "dir", "target", "pct"))
     return hashlib.md5(raw.encode("utf-8")).hexdigest()[:16]
 
 
@@ -77,6 +78,12 @@ def main():
         print("[alerts] ALERT_RULES 解析失败,跳过")
         _save_state({})
         return
+    # 合并邮件自动解析出来的会员规则
+    try:
+        with open(RULES_PATH, encoding="utf-8") as f:
+            rules = list(rules) + list(json.load(f) or [])
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        pass
     if not (MAIL_USER and MAIL_PASS):
         print("[alerts] MAIL_USER/MAIL_PASS 未配置,跳过(state 已初始化)")
         _save_state({})

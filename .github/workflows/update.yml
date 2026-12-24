@@ -71,6 +71,11 @@ jobs:
           AFDIAN_TOKEN: ${{ secrets.AFDIAN_TOKEN }}
           AFDIAN_PLAN_ID: b5f89634ff6b11f18db4525400c8052f
         run: python afdian_sync.py || echo "会员同步失败(不影响构建)"
+      - name: 解析订阅邮件规则（自动生成会员规则）
+        env:
+          MAIL_IMAP_USER: 314726018@qq.com
+          MAIL_IMAP_PASS: ${{ secrets.MAIL_IMAP_PASS }}
+        run: python mail_rules_sync.py || echo "规则解析失败(不影响构建)"
       - name: 邮件提醒比对与发信
         env:
           MAIL_USER: ${{ secrets.MAIL_USER }}
