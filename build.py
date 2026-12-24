@@ -92,6 +92,16 @@ COMPLIANCE_MODE = False  # 2026-12-15 备案全部通过，用户确认恢复完
 ADSENSE_LOADER_REAL = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4401257427601930" crossorigin="anonymous"></script>'
 # AdSense 网站代码 — 合规模式下不注入
 ADSENSE_LOADER = '' if COMPLIANCE_MODE else ADSENSE_LOADER_REAL
+# 百度统计（全站 <head>，site_id=4070c96dd82558032e315515284c693a）
+BAIDU_TONGJI = '''<script>
+var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?4070c96dd82558032e315515284c693a";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();
+</script>'''
 
 
 def load_data():
@@ -1291,6 +1301,7 @@ def head_html(title, desc, canonical, extra=""):
 <link rel="apple-touch-icon" href="./favicon.svg">
 <link rel="manifest" href="./manifest.json">
 {ADSENSE_LOADER}
+{BAIDU_TONGJI}
 {extra}
 <link rel="stylesheet" href="./site.css?v={TS}">
 <script src="./common.js?v={TS}"></script>
