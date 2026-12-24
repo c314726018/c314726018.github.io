@@ -555,7 +555,7 @@
         dirTxt = pdir === "up" ? "涨幅超过" : "跌幅超过";
         subjectTail = dirTxt + " " + pv + "%";
         bodyExtra = "触发类型:涨跌幅\n方向:" + dirTxt + "\n阈值:" + pv + "%\n";
-        if (note) note.innerHTML = '已保存涨跌幅规则(本地)。该类型为会员功能——<a href="https://afdian.com/order/create?plan_id=b5f89634ff6b11f18db4525400c8052f&product_type=0&remark=&affiliate_code=" target="_blank" rel="noopener" style="color:var(--gold-2)">爱发电开通会员</a>后回复订单号+邮箱至 314726018@qq.com 人工开通,开通前引擎按价格提醒处理。';
+        if (note) note.innerHTML = '已保存涨跌幅规则(本地)。该类型为会员功能——<a href="#alerts" style="color:var(--gold-2)">购买会员</a>后回复订单号+邮箱即可人工开通,开通前引擎按价格提醒处理。';
       } else {
         if (!val) { alert("请先填写目标价格"); return; }
         rule.dir = dir; rule.val = val;
