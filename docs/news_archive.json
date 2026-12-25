@@ -1,5 +1,19 @@
 [
  {
+  "title": "本田考虑收购日产少量股份",
+  "text": "本田考虑收购日产少量股份。（日本共同社）",
+  "time": "2026-12-25 13:34",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3221009"
+ },
+ {
+  "title": "DeepSeek Search API支持图片搜索",
+  "text": "DeepSeek API官方文档更新，Search API现已支持图片搜索，由DeepSeek自研搜索引擎提供支持：支持以文搜图与以图搜图，可附带文字描述辅助搜索，也可只对图片中的指定区域进行搜索。结果包含图片与文字，计费标准与文本搜索一致。",
+  "time": "2026-12-25 13:33",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3221008"
+ },
+ {
   "title": "DeepSeekSearchAPI支持图片搜索",
   "text": "DeepSeek API 官方文档更新，Search API 现已支持图片搜索，由 DeepSeek 自研搜索引擎提供支持：支持以文搜图与以图搜图，可附带文字描述辅助搜索，也可只对图片中的指定区域进行搜索。结果包含图片与文字，计费标准与文本搜索一致。 DeepSeek 官方于 10 月 17 日宣布 Search / Fetch API 已正式上线，两项接口均使用 DeepSeek 自研搜索引擎，为 Agent 与 RAG 应用提供实时网页内容。 Search 接口按 query 搜索网页并返回结构化结果，Fetch 接口则抓取单个网页，以 Markdown 文本返回标题与正文。两者均为原始 JSON API，Base URL 为 api.deepseek.com，使用与 DeepSeek API 相同的 Bearer 鉴权。",
   "time": "2026-12-25 13:33",
@@ -47,6 +61,13 @@
   "time": "2026-12-25 13:07",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3221002"
+ },
+ {
+  "title": "夜盘期货开盘，棉花跌超2%，棉纱、烧碱、低硫燃油、沪镍、沪银跌超1%；合成橡胶、",
+  "text": "夜盘期货开盘，棉花跌超2%，棉纱、烧碱、低硫燃油、沪镍、沪银跌超1%；合成橡胶、沪铜涨超1%。",
+  "time": "2026-12-25 13:02",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3221010"
  },
  {
   "title": "法国内政部信息系统遭网络攻击",
@@ -2077,26 +2098,5 @@
   "time": "2026-12-24 18:09",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3220545"
- },
- {
-  "title": "周四（12月24日），美股行业ETF普遍收涨，金融业ETF涨1.01%，医疗业E",
-  "text": "周四（12月24日），美股行业ETF普遍收涨，金融业ETF涨1.01%，医疗业ETF、银行业ETF、网络股指数ETF至少涨0.9%，能源业ETF、区域银行ETF、全球航空业ETF至少涨0.84%，半导体ETF跌0.67%。\n\n2026年迄今，能源业ETF累计上涨42.55%，生物科技指数ETF涨31.77%，半导体ETF涨24.91%。\n\n标普500指数的11个板块中，房地产板块收涨1.19%，电信板块涨1.15%，金融板块涨0.96%表现第三，原材料板块涨0.71%，信息技术/科技板块涨0.51%表现倒数第二，可选消费板块跌0.43%。",
-  "time": "2026-12-24 18:08",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3220544"
- },
- {
-  "title": "Anthropic收涨2.73%，报157.08美元，收盘市值2.08万亿美元",
-  "text": "Anthropic收涨2.73%，报157.08美元，收盘市值2.08万亿美元。\n\nSpaceX收涨0.15%，报155.15美元，收盘市值2.11万亿美元。",
-  "time": "2026-12-24 18:03",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3220543"
- },
- {
-  "title": "周四（12月24日），彭博电动汽车价格回报指数涨0.39%，报2746.38点，",
-  "text": "周四（12月24日），彭博电动汽车价格回报指数涨0.39%，报2746.38点，本周累计上涨1.8%，12月21日显著上涨、22-24日高位企稳。",
-  "time": "2026-12-24 18:02",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3220542"
  }
 ]
