@@ -84,6 +84,13 @@
   "uri": "https://wallstreetcn.com/livenews/3221213"
  },
  {
+  "title": "多家中国企业反制Anthropic：声湃、蚂蚁inclusionAI、原点星辉接连出手，限制Claude爬取或使用相关资源",
+  "text": "近日，围绕美国人工智能公司Anthropic旗下Claude的数据获取和模型使用政策，中国科技行业出现一波限制措施。中国播客基础设施平台声湃（WavPub）、蚂蚁集团旗下AI团队inclusionAI，以及国内AI企业原点星辉（StartLux）先后采取行动，分别从内容访问、开源模型授权等方面限制 Anthropic 获取或使用相关资源。",
+  "time": "2026-12-26 09:15",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3221212"
+ },
+ {
   "title": "多家中国企业反制 Anthropic：声湃、蚂蚁 inclusionAI、原点星辉接连出手，限制 Claude 爬取或使用相关资源",
   "text": "近日，围绕美国人工智能公司 Anthropic 旗下 Claude 的数据获取和模型使用政策，中国科技行业出现一波限制措施。中国播客基础设施平台声湃（WavPub）、蚂蚁集团旗下 AI 团队 inclusionAI，以及国内 AI 企业原点星辉（StartLux）先后采取行动，分别从内容访问、开源模型授权等方面限制 Anthropic 获取或使用相关资源。\n\n此次争议与 Anthropic 近期调整 Claude 模型使用政策有关。该公司宣布限制外部用户利用新一代 Opus 模型开展大语言模型预训练相关研究，涉及训练数据、模型架构和优化技术等方向。这一政策引发部分开源社区和 AI 开发者不满，相关抵制行动也逐渐扩展至国内科技行业。（IT之家）",
   "time": "2026-12-26 09:15",
@@ -2091,12 +2098,5 @@
   "time": "2026-12-25 07:44",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3220782"
- },
- {
-  "title": "豆包工作升级金融投研工作台",
-  "text": "近日，豆包工作宣布升级金融投研工作台，新增可视化操作面板，将专业金融数据、市场资讯与常用AI投研工具集中在同一页面，让用户更便捷地获取市场信息、开展投资研究。此次升级后，用户还可免费查看万得（Wind）提供的市场行情与个股详情。（上证报）",
-  "time": "2026-12-25 07:43",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3220781"
  }
 ]
