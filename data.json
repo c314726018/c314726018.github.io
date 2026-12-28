@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 06:59:03",
+  "generated_at": "2026-12-29 07:04:25",
   "source": "上海黄金交易所 (SGE) · 国际现货贵金属 · 美元兑人民币 · 新浪财经 · 华尔街见闻",
   "live": 9,
   "stale_symbols": [],
@@ -15801,10 +15801,10 @@
         "sge_symbol": "Ag99.99",
         "intl_symbol": "XAG/USD",
         "unit": "元/千克",
-        "intl_usd": 41.91,
-        "intl_cny": 9009.54,
+        "intl_usd": 41.92,
+        "intl_cny": 9010.72,
         "sge": 10048.0,
-        "premium_pct": 11.53
+        "premium_pct": 11.51
       },
       "platinum": {
         "name": "铂金",
@@ -15821,8 +15821,8 @@
         "sge_symbol": "Pd99.95",
         "intl_symbol": "XPD/USD",
         "unit": "元/克",
-        "intl_usd": 921.5,
-        "intl_cny": 198.08,
+        "intl_usd": 922.5,
+        "intl_cny": 198.29,
         "sge": null,
         "premium_pct": null
       }
@@ -15833,8 +15833,8 @@
       "name": "布伦特原油",
       "symbol": "OIL",
       "unit": "美元/桶",
-      "last": 87.921,
-      "open": 88.38,
+      "last": 87.903,
+      "open": 0.0,
       "high": 89.4,
       "low": 87.12,
       "date": "布伦特原油",
@@ -15876,12 +15876,12 @@
       "name": "WTI原油",
       "symbol": "CL",
       "unit": "美元/桶",
-      "last": 80.058,
-      "open": 80.93,
-      "high": 82.18,
-      "low": 79.35,
+      "last": 80.102,
+      "open": 80.12,
+      "high": 80.12,
+      "low": 80.03,
       "date": "纽约原油",
-      "prev_close": 80.93,
+      "prev_close": 79.89,
       "hist": [
         85.06,
         84.38,
@@ -16125,6 +16125,13 @@
       "time": "2026-12-28 22:21",
       "source": "华尔街见闻",
       "uri": "https://wallstreetcn.com/livenews/3222065"
+    },
+    {
+      "title": "标普道琼斯指数公司：将Axiom Solutions（由Flex拆分而来）纳入标",
+      "text": "标普道琼斯指数公司：将Axiom Solutions（由Flex拆分而来）纳入标普500指数，现有成分股Aptiv将被移出。\n\nIonq将被纳入标普中盘股400指数。",
+      "time": "2026-12-28 22:15",
+      "source": "华尔街见闻",
+      "uri": "https://wallstreetcn.com/livenews/3222064"
     },
     {
       "title": "标普道琼斯指数公司：将Axiom Solutions、Flex纳入标普500指数",
@@ -18099,13 +18106,6 @@
       "time": "2026-12-28 09:33",
       "source": "华尔街见闻",
       "uri": "https://wallstreetcn.com/livenews/3221698"
-    },
-    {
-      "title": "据港交所公告，泡泡玛特12月28日斥资3880万港元回购股份",
-      "text": "据港交所公告，泡泡玛特12月28日斥资3880万港元回购股份。",
-      "time": "2026-12-28 09:30",
-      "source": "华尔街见闻",
-      "uri": "https://wallstreetcn.com/livenews/3221695"
     }
   ],
   "heat_multi": [
@@ -18208,7 +18208,7 @@
   ],
   "daily_report": {
     "date": "2026-12-29",
-    "generated_at": "2026-12-29 06:59",
+    "generated_at": "2026-12-29 07:04",
     "body": "【行情回顾】\n- Au99.99 报 770.0 元/克(—0.00%),今开 775.94,最高 776.0,最低 772.0\n- 国际现货黄金 3594.42 美元/盎司;USD/CNY 6.6857;折算约 772.6 元/克\n\n【技术面】\n- 沪金主力 RSI(14)=29.6,超卖区(<30),关注反弹机会\n- MA5=780.9 / MA20=792.6,价格跌破 MA20\n\n【资金与溢价】\n- 国内溢价 -0.34%(境内贴水)\n- 金油比 40.8(1 盎司黄金可兑布伦特桶数)\n\n【明日关注】\n- 关注美联储官员表态与美债收益率;议息日前后波动放大\n- 夜盘 20:00 开盘,注意伦敦金隔夜动向"
   },
   "brands_real": null,
@@ -18458,11 +18458,11 @@
       {
         "code": "hf_XAU",
         "name": "伦敦金",
-        "last": 3594.45,
-        "prev": 3636.76,
-        "open": 3637.83,
-        "high": 3643.07,
-        "low": 3581.53,
+        "last": 3592.24,
+        "prev": 3594.45,
+        "open": 3590.82,
+        "high": 3593.28,
+        "low": 3589.92,
         "unit": "美元/盎司",
         "date": "伦敦金（现货黄金）"
       },
@@ -18480,31 +18480,31 @@
       {
         "code": "hf_GC",
         "name": "COMEX黄金",
-        "last": 3605.71,
-        "prev": 3646.7,
-        "open": 3659.7,
-        "high": 3659.9,
-        "low": 3594.1,
+        "last": 3606.6,
+        "prev": 3603.1,
+        "open": 3609.2,
+        "high": 3609.3,
+        "low": 3606.6,
         "unit": "美元/盎司",
         "date": "纽约黄金"
       },
       {
         "code": "hf_SI",
         "name": "COMEX白银",
-        "last": 42.053,
-        "prev": 42.753,
-        "open": 43.225,
-        "high": 43.24,
-        "low": 41.67,
+        "last": 42.065,
+        "prev": 41.894,
+        "open": 42.12,
+        "high": 42.12,
+        "low": 42.06,
         "unit": "美元/盎司",
         "date": "纽约白银"
       },
       {
         "code": "hf_OIL",
         "name": "布伦特原油",
-        "last": 87.921,
+        "last": 87.903,
         "prev": 88.22,
-        "open": 88.38,
+        "open": 0.0,
         "high": 89.4,
         "low": 87.12,
         "unit": "美元/桶",
@@ -18513,11 +18513,11 @@
       {
         "code": "hf_CL",
         "name": "WTI原油",
-        "last": 80.058,
-        "prev": 80.93,
-        "open": 80.93,
-        "high": 82.18,
-        "low": 79.35,
+        "last": 80.102,
+        "prev": 79.89,
+        "open": 80.12,
+        "high": 80.12,
+        "low": 80.03,
         "unit": "美元/桶",
         "date": "纽约原油"
       }
@@ -18525,7 +18525,7 @@
     "dxy": {
       "code": "DINIW",
       "name": "美元指数",
-      "last": 106.4157,
+      "last": 106.4215,
       "prev": 106.432,
       "open": 106.4314,
       "high": 106.4389,
