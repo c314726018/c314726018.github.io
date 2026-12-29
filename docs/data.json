@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30 04:34:23",
+  "generated_at": "2026-12-30 04:39:26",
   "source": "上海黄金交易所 (SGE) · 国际现货贵金属 · 美元兑人民币 · 新浪财经 · 华尔街见闻",
   "live": 9,
   "stale_symbols": [],
@@ -15780,49 +15780,49 @@
     "symbol": "Au99.99"
   },
   "intl": {
-    "xau_usd": 3541.33,
+    "xau_usd": 3541.03,
     "usd_cny": 6.6916,
-    "intl_cny_per_g": 761.88,
+    "intl_cny_per_g": 761.82,
     "sge_cny_per_g": 761.6,
-    "premium_pct": -0.04,
+    "premium_pct": -0.03,
     "metals": {
       "gold": {
         "name": "黄金",
         "sge_symbol": "Au99.99",
         "intl_symbol": "XAU/USD",
         "unit": "元/克",
-        "intl_usd": 3541.33,
-        "intl_cny": 761.88,
+        "intl_usd": 3541.03,
+        "intl_cny": 761.82,
         "sge": 761.6,
-        "premium_pct": -0.04
+        "premium_pct": -0.03
       },
       "silver": {
         "name": "白银",
         "sge_symbol": "Ag99.99",
         "intl_symbol": "XAG/USD",
         "unit": "元/千克",
-        "intl_usd": 41.16,
-        "intl_cny": 8855.6,
+        "intl_usd": 41.14,
+        "intl_cny": 8850.0,
         "sge": 10153.0,
-        "premium_pct": 14.65
+        "premium_pct": 14.72
       },
       "platinum": {
         "name": "铂金",
         "sge_symbol": "Pt99.95",
         "intl_symbol": "XPT/USD",
         "unit": "元/克",
-        "intl_usd": 1385.97,
-        "intl_cny": 298.18,
+        "intl_usd": 1386.32,
+        "intl_cny": 298.25,
         "sge": 345.62,
-        "premium_pct": 15.91
+        "premium_pct": 15.88
       },
       "palladium": {
         "name": "钯金",
         "sge_symbol": "Pd99.95",
         "intl_symbol": "XPD/USD",
         "unit": "元/克",
-        "intl_usd": 919.5,
-        "intl_cny": 197.82,
+        "intl_usd": 919.0,
+        "intl_cny": 197.71,
         "sge": null,
         "premium_pct": null
       }
@@ -15833,10 +15833,10 @@
       "name": "布伦特原油",
       "symbol": "OIL",
       "unit": "美元/桶",
-      "last": 86.938,
+      "last": 86.918,
       "open": 88.1,
       "high": 89.15,
-      "low": 86.92,
+      "low": 86.89,
       "date": "布伦特原油",
       "prev_close": 87.99,
       "hist": [
@@ -15869,14 +15869,14 @@
         88.26,
         87.97,
         88.02,
-        86.98
+        87.05
       ]
     },
     "wti": {
       "name": "WTI原油",
       "symbol": "CL",
       "unit": "美元/桶",
-      "last": 78.759,
+      "last": 78.74,
       "open": 80.12,
       "high": 81.18,
       "low": 78.66,
@@ -18208,8 +18208,8 @@
   ],
   "daily_report": {
     "date": "2026-12-30",
-    "generated_at": "2026-12-30 04:34",
-    "body": "【行情回顾】\n- Au99.99 报 761.6 元/克(—0.00%),今开 778.9,最高 778.0,最低 763.0\n- 国际现货黄金 3541.33 美元/盎司;USD/CNY 6.6916;折算约 761.9 元/克\n\n【技术面】\n- 沪金主力 RSI(14)=33.1,中性区(30-70)\n- MA5=781.1 / MA20=792.4,价格跌破 MA20\n\n【资金与溢价】\n- 国内溢价 -0.04%(境内贴水)\n- 金油比 40.7(1 盎司黄金可兑布伦特桶数)\n\n【明日关注】\n- 关注美联储官员表态与美债收益率;议息日前后波动放大\n- 夜盘 20:00 开盘,注意伦敦金隔夜动向"
+    "generated_at": "2026-12-30 04:39",
+    "body": "【行情回顾】\n- Au99.99 报 761.6 元/克(—0.00%),今开 778.9,最高 778.0,最低 763.0\n- 国际现货黄金 3541.03 美元/盎司;USD/CNY 6.6916;折算约 761.8 元/克\n\n【技术面】\n- 沪金主力 RSI(14)=33.1,中性区(30-70)\n- MA5=781.1 / MA20=792.4,价格跌破 MA20\n\n【资金与溢价】\n- 国内溢价 -0.03%(境内贴水)\n- 金油比 40.7(1 盎司黄金可兑布伦特桶数)\n\n【明日关注】\n- 关注美联储官员表态与美债收益率;议息日前后波动放大\n- 夜盘 20:00 开盘,注意伦敦金隔夜动向"
   },
   "brands_real": null,
   "symbol_slug": {
@@ -18458,7 +18458,7 @@
       {
         "code": "hf_XAU",
         "name": "伦敦金",
-        "last": 3541.45,
+        "last": 3542.73,
         "prev": 3594.45,
         "open": 3590.82,
         "high": 3623.95,
@@ -18469,7 +18469,7 @@
       {
         "code": "hf_XAG",
         "name": "伦敦银",
-        "last": 41.13,
+        "last": 41.14,
         "prev": 41.91,
         "open": 41.89,
         "high": 42.95,
@@ -18480,7 +18480,7 @@
       {
         "code": "hf_GC",
         "name": "COMEX黄金",
-        "last": 3553.404,
+        "last": 3555.296,
         "prev": 3603.1,
         "open": 3609.2,
         "high": 3637.7,
@@ -18491,7 +18491,7 @@
       {
         "code": "hf_SI",
         "name": "COMEX白银",
-        "last": 41.322,
+        "last": 41.325,
         "prev": 41.894,
         "open": 42.12,
         "high": 43.165,
@@ -18502,18 +18502,18 @@
       {
         "code": "hf_OIL",
         "name": "布伦特原油",
-        "last": 86.938,
+        "last": 86.918,
         "prev": 87.99,
         "open": 88.1,
         "high": 89.15,
-        "low": 86.92,
+        "low": 86.89,
         "unit": "美元/桶",
         "date": "布伦特原油"
       },
       {
         "code": "hf_CL",
         "name": "WTI原油",
-        "last": 78.759,
+        "last": 78.74,
         "prev": 79.89,
         "open": 80.12,
         "high": 81.18,
@@ -18525,7 +18525,7 @@
     "dxy": {
       "code": "DINIW",
       "name": "美元指数",
-      "last": 106.8054,
+      "last": 106.8043,
       "prev": 106.432,
       "open": 106.4314,
       "high": 106.8294,
