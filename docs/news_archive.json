@@ -1,5 +1,12 @@
 [
  {
+  "title": "马斯克旗下Grok突发“重大故障”，持续5小时13分钟",
+  "text": "据xAI官方状态页，美东时间12月28日，Grok Bot和Grok Build的部分功能出现故障，部分用户可能遇到任务请求失败或会话中断。xAI将此次事件列为“重大故障”，故障持续5小时13分钟，相关服务已恢复。Grok相关服务本月已多次出现异常。12月4日，模型接口故障波及Grok网页端和Grok Bot，持续1小时21分钟。（每经）",
+  "time": "2026-12-29 10:01",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3222488"
+ },
+ {
   "title": "智元机器人发布首个“具身偶像”",
   "text": "智元（AGIBOT）正式发布超拟人高阶智能机器人NORA（中文名：诺拉），定位“全球首个具身偶像”。商用版预计于2027年推出。据智元介绍，NORA以“为全拟人而生”为理念，围绕MyoDrive拟人肌腱动力系统、SlimJet超薄一体化关节、BioForm玲珑拟人本体架构三大技术创新，在174厘米、49公斤的纤细机身内集成103个自由度，成为行业首个全身自由度突破100的超拟人机器人。（界面新闻）",
   "time": "2026-12-29 09:47",
@@ -2091,12 +2098,5 @@
   "time": "2026-12-28 16:31",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3221974"
- },
- {
-  "title": "软件即服务（SaaS）交付管理供应商Fareye Technologies申请印",
-  "text": "软件即服务（SaaS）交付管理供应商Fareye Technologies申请印度IPO，寻求发行至多4818万股股票。",
-  "time": "2026-12-28 16:31",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3221973"
  }
 ]
