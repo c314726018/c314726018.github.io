@@ -1,7 +1,7 @@
 [
  {
   "title": "COINBASE：圣诞节期间SOLANA网络充值功能遭恶意攻击者利用",
-  "text": "COINBASE：圣诞节期间SOLANA网络充值功能遭恶意攻击者利用。",
+  "text": "COINBASE：圣诞节期间SOLANA网络充值功能遭恶意攻击者利用。\n\n无客户资金受到影响。\n\n已部署修复程序，解决SOLANA网络充值验证漏洞。\n\n估计公司资金损失达8750万美元。",
   "time": "2026-12-30 03:06",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3222973"
@@ -19,6 +19,13 @@
   "time": "2026-12-30 03:04",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3222968"
+ },
+ {
+  "title": "隔夜SHIBOR报1.2530%，下降0.30个基点",
+  "text": "隔夜SHIBOR报1.2530%，下降0.30个基点。\n\n7天SHIBOR报1.3776%，上涨2.56个基点。\n\n3个月SHIBOR报1.3799%，上涨0.09个基点。",
+  "time": "2026-12-30 03:01",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3222966"
  },
  {
   "title": "中兴通讯董事长方榕：一轮深刻的产业重塑正在展开",
@@ -2091,12 +2098,5 @@
   "time": "2026-12-29 11:31",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3222574"
- },
- {
-  "title": "美国10年期国债收益率升至近四周高位5.105%",
-  "text": "美国10年期国债收益率升至近四周高位5.105%。",
-  "time": "2026-12-29 11:31",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3222659"
  }
 ]
