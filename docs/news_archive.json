@@ -1,5 +1,12 @@
 [
  {
+  "title": "据纽约时报，SpaceX和特斯拉被切断了对Anthropic人工智能模型的访问，",
+  "text": "据纽约时报，SpaceX和特斯拉被切断了对Anthropic人工智能模型的访问，9月份就已经阻止Spacex和特斯拉使用其模型。\n\nSpaceX和特斯拉依靠Claude协助工作和编程。\n\nSpaceX曾秘密使用Claude训练Grok，曾不时地将对方模型生成的答案上传到Grok。\n\nSpaceX员工通过个人账户使用Anthropic的模型。\n\nSpaceX限制员工在内部使用OpenAI的模型。\n\nSpaceX跌幅迅速扩大至2.7%，刷新日低；Anthropic跌幅也有所扩大。",
+  "time": "2026-12-30 15:33",
+  "source": "华尔街见闻",
+  "uri": "https://wallstreetcn.com/livenews/3223700"
+ },
+ {
   "title": "据纽约时报，SpaceX和特斯拉被切断了对Anthropic人工智能模型的访问",
   "text": "据纽约时报，SpaceX和特斯拉被切断了对Anthropic人工智能模型的访问。\n\nSpaceX和特斯拉依靠Claude协助工作和编程。\n\nSpaceX曾秘密使用Claude训练Grok。\n\nSpaceX跌2%，刷新日低。",
   "time": "2026-12-30 15:33",
@@ -2091,12 +2098,5 @@
   "time": "2026-12-30 03:06",
   "source": "华尔街见闻",
   "uri": "https://wallstreetcn.com/livenews/3222973"
- },
- {
-  "title": "巴拿马航空30日将恢复往返古巴航班",
-  "text": "巴拿马航空公司29日晚发布公告说，将于30日恢复往返古巴的航班，航班时刻有所调整，仅在白天执飞。公告说，将继续关注局势进展并评估航班运营条件。（新华社）",
-  "time": "2026-12-30 03:05",
-  "source": "华尔街见闻",
-  "uri": "https://wallstreetcn.com/livenews/3222970"
  }
 ]
