@@ -329,6 +329,18 @@ td a,td>a{min-height:var(--tap);display:inline-flex;align-items:center}
 .brand-digest b{color:var(--gold-ink);font-weight:700}
 .topbar a{color:#dbe4f2}
 .topbar a:hover{color:var(--gold-2)}
+.tb-gen{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+/* HIG:窄屏顶栏收敛——隐藏长说明,按钮统一 30px 高,单行左对齐 */
+@media(max-width:720px){
+  .topbar .tb-l{display:none}
+  .topbar .tb-r>a.tb-hide-m{display:none}
+  .topbar .wrap{min-height:0;gap:8px;padding-top:4px;padding-bottom:4px}
+  .topbar .tb-r{margin-left:0;width:100%;flex-wrap:nowrap;gap:8px}
+  .topbar .tb-btn{min-height:30px;padding:3px 10px;font-size:0.7188rem}
+  .topbar .tb-gen{font-size:0.7188rem}
+  .topbar .tb-gen .gen-val{white-space:nowrap}
+  .topbar .gen-label{display:none}
+}
 
 /* 跑马灯 */
 .ticker{background:var(--gold-soft);border-bottom:1px solid var(--line);overflow:hidden}
@@ -475,6 +487,7 @@ tbody tr:last-child td{border-bottom:none}
 
 /* 图表 */
 .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.charts .card{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .charts .full{grid-column:1/-1}
 .chart-box{height:262px;position:relative}
 .chart-box.tall{height:280px}
@@ -749,7 +762,7 @@ select:focus{outline:none;border-color:var(--gold-2)}
 .subnav-search .sh-sug{right:0}
 .shc{display:inline-flex;align-items:center;gap:var(--s-1);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s-1) 12px;font-size:0.7812rem;font-weight:600;color:var(--ink);transition:.15s}
 .shc:hover{border-color:var(--gold-2);background:var(--gold-soft)}
-.promo-bar{background:linear-gradient(90deg,#0e1626 0%,#1b3a5c 45%,#0e1626 100%);color:#e8eef5;font-size:0.7812rem;position:relative;z-index:80}
+.promo-bar{background:linear-gradient(90deg,#0e1626 0%,#1b3a5c 45%,#0e1626 100%);color:#e8eef5;font-size:0.7812rem;position:relative;z-index:80;overflow:hidden}
 .promo-bar .pb-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
 .pb-badge{background:var(--gold);color:var(--on-gold);border-radius:var(--r-sm);padding:2px 8px;font-weight:700;font-size:0.6875rem;white-space:nowrap}
 .pb-text{flex:1;min-width:260px;line-height:1.5}
@@ -758,6 +771,15 @@ select:focus{outline:none;border-color:var(--gold-2)}
 .pb-cta:hover{filter:brightness(1.08)}
 .pb-x{background:none;border:none;color:#8895a8;font-size:1rem;cursor:pointer;padding:2px var(--s-1);line-height:1}
 .pb-x:hover{color:#fff}
+/* HIG:窄屏会员横条——文案独占一行,按钮紧凑同行,关闭钮靠右 */
+@media(max-width:720px){
+  .promo-bar .pb-in{padding:6px 12px;gap:8px}
+  .promo-bar .pb-badge{display:none}
+  .promo-bar .pb-text{flex:1 1 100%;min-width:0;font-size:0.7188rem;line-height:1.5;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .promo-bar .pb-cta{min-height:28px;max-height:28px;padding:3px 12px;display:inline-flex;align-items:center}
+  .promo-bar .pb-x{min-height:28px;max-height:28px;margin-left:auto;line-height:1}
+}
 .rel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:var(--s-3)}
 .rel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:16px;box-shadow:var(--shadow);transition:.15s}
 .rel:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--gold-2) 40%,var(--line))}
@@ -1049,8 +1071,6 @@ main{counter-reset:secno}
 .fav.on{color:var(--gold)}
 
 .pmod-b .mini-list .mini-sub{font-size:0.6875rem;color:var(--sub);line-height:1.6;margin-top:2px}
-
-.pmod-b .mini-list .mini-sub{font-size:var(--s-3);color:var(--sub);line-height:1.6;margin-top:2px}
 
 .oe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:var(--s-3) 0}
 .oe-spark{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:12px var(--s-3)}
@@ -1352,9 +1372,9 @@ def topbar_html(data):
   <div class="tb-l"><span class="live-dot"></span><span>数据源：上海黄金交易所 · 国际现货黄金 · 美元兑人民币</span></div>
   <div class="tb-r">
     <span class="tb-clock" id="tbClock" aria-label="东八区实时时钟">东八区 --:--:--</span>
-    <span id="genTime">数据生成：{esc(data.get('generated_at') or '—')}</span>
-    <a href="./about.html">数据说明</a>
-    <a class="tb-btn" href="./feedback.html">{ico("mail",15)} 留言反馈</a>
+    <span id="genTime" class="tb-gen"><span class="gen-label">数据生成：</span><span class="gen-val">{esc(data.get('generated_at') or '—')}</span></span>
+    <a href="./about.html" class="tb-hide-m">数据说明</a>
+    <a class="tb-btn tb-hide-m" href="./feedback.html">{ico("mail",15)} 留言反馈</a>
     {_alert_btn}
   </div>
 </div></div>"""
@@ -1529,10 +1549,10 @@ def side_right(data):
     """三栏布局右栏：快讯 / 财经日历 / 投资学院 / 术语速查（金投网式侧栏）。"""
     news = (data.get("news") or [])[:10]
     if news:
+        # 快讯标题即正文摘要,再叠一段 mini-sub 会整行重复;只保留时间+标题一行
         news_li = "".join(
             f'<li><span class="t">{esc((n.get("time") or "")[5:16])}</span>'
-            f'<a href="./news.html">{esc(n.get("title"))}</a>'
-            f'<div class="mini-sub">{esc((n.get("text") or "")[:64])}…</div></li>'
+            f'<a href="./news.html">{esc(n.get("title"))}</a></li>'
             for n in news)
     else:
         news_li = '<li><a href="./news.html">快讯加载中，点击查看 →</a></li>'
