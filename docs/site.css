@@ -137,7 +137,8 @@ a[href],button,summary,[role="button"]{min-height:var(--tap)}
 .heat-tabs a::after,.sp::after{content:"";position:absolute;left:50%;top:50%;
   width:max(100%,var(--tap));height:var(--tap);transform:translate(-50%,-50%)}
 /* 品牌 logo 与 tb-btn 补到 44 */
-.brand,.tb-btn{min-height:var(--tap);display:inline-flex;align-items:center}
+.brand{min-height:var(--tap);display:inline-flex;align-items:center}
+.topbar .tb-btn{min-height:28px;max-height:28px;padding:3px 10px;font-size:0.7188rem}
 /* 实测修正(Playwright 390px/1440px 视口)：补齐剩余不达 44pt 的交互元素 */
 .mini-list li a,.mini-list a{display:inline-flex;align-items:center;min-height:var(--tap)}
 td a,td>a{min-height:var(--tap);display:inline-flex;align-items:center}
@@ -625,7 +626,7 @@ select:focus{outline:none;border-color:var(--gold-2)}
 .pb-badge{background:var(--gold);color:var(--on-gold);border-radius:var(--r-sm);padding:2px 8px;font-weight:700;font-size:0.6875rem;white-space:nowrap}
 .pb-text{flex:1;min-width:260px;line-height:1.5}
 .pb-text b{color:#f5c542}
-.pb-cta{background:#f5c542;color:#0e1626;border-radius:var(--r-pill);padding:4px var(--s-3);font-weight:700;font-size:0.75rem;white-space:nowrap;text-decoration:none}
+.promo-bar .pb-cta{background:#f5c542;color:#0e1626;border-radius:var(--r-pill);padding:3px 10px;font-weight:700;font-size:0.7188rem;white-space:nowrap;text-decoration:none;min-height:26px;max-height:26px;display:inline-flex;align-items:center}
 .pb-cta:hover{filter:brightness(1.08)}
 .pb-x{background:none;border:none;color:#8895a8;font-size:1rem;cursor:pointer;padding:2px var(--s-1);line-height:1}
 .pb-x:hover{color:#fff}

@@ -279,7 +279,8 @@ a[href],button,summary,[role="button"]{min-height:var(--tap)}
 .heat-tabs a::after,.sp::after{content:"";position:absolute;left:50%;top:50%;
   width:max(100%,var(--tap));height:var(--tap);transform:translate(-50%,-50%)}
 /* 品牌 logo 与 tb-btn 补到 44 */
-.brand,.tb-btn{min-height:var(--tap);display:inline-flex;align-items:center}
+.brand{min-height:var(--tap);display:inline-flex;align-items:center}
+.topbar .tb-btn{min-height:28px;max-height:28px;padding:3px 10px;font-size:0.7188rem}
 /* 实测修正(Playwright 390px/1440px 视口)：补齐剩余不达 44pt 的交互元素 */
 .mini-list li a,.mini-list a{display:inline-flex;align-items:center;min-height:var(--tap)}
 td a,td>a{min-height:var(--tap);display:inline-flex;align-items:center}
@@ -767,7 +768,7 @@ select:focus{outline:none;border-color:var(--gold-2)}
 .pb-badge{background:var(--gold);color:var(--on-gold);border-radius:var(--r-sm);padding:2px 8px;font-weight:700;font-size:0.6875rem;white-space:nowrap}
 .pb-text{flex:1;min-width:260px;line-height:1.5}
 .pb-text b{color:#f5c542}
-.pb-cta{background:#f5c542;color:#0e1626;border-radius:var(--r-pill);padding:4px var(--s-3);font-weight:700;font-size:0.75rem;white-space:nowrap;text-decoration:none}
+.promo-bar .pb-cta{background:#f5c542;color:#0e1626;border-radius:var(--r-pill);padding:3px 10px;font-weight:700;font-size:0.7188rem;white-space:nowrap;text-decoration:none;min-height:26px;max-height:26px;display:inline-flex;align-items:center}
 .pb-cta:hover{filter:brightness(1.08)}
 .pb-x{background:none;border:none;color:#8895a8;font-size:1rem;cursor:pointer;padding:2px var(--s-1);line-height:1}
 .pb-x:hover{color:#fff}
@@ -1367,7 +1368,7 @@ def ico(name, size=18):
 
 
 def topbar_html(data):
-    _alert_btn = "" if COMPLIANCE_MODE else '<a class="tb-btn gold" href="./index.html#alerts">🔔 金市异动提醒</a>'
+    _alert_btn = "" if COMPLIANCE_MODE else '<a class="tb-btn gold" href="./alerts.html">🔔 金市异动提醒</a>'
     return f"""<div class="topbar"><div class="wrap">
   <div class="tb-l"><span class="live-dot"></span><span>数据源：上海黄金交易所 · 国际现货黄金 · 美元兑人民币</span></div>
   <div class="tb-r">
@@ -1479,6 +1480,11 @@ NAV_SECTIONS = [
         ("术语速查", "./academy.html#glossary"),
         ("常见问题", "./academy.html#faq"),
     ]),
+    ("alerts", "价格提醒", "./alerts.html", [
+        ("会员套餐", "./alerts.html#plans"),
+        ("设置提醒", "./alerts.html#alertForm"),
+        ("常见问题", "./alerts.html#faq"),
+    ]),
 ]
 
 # 备案合规:移除"价格提醒"入口(一级/二级/左栏共用此结构,过滤一次三处生效)
@@ -1486,6 +1492,7 @@ if COMPLIANCE_MODE:
     NAV_SECTIONS = [
         (k, t, u, [(st, su) for st, su in subs if "价格提醒" not in st and "#alerts" not in su])
         for k, t, u, subs in NAV_SECTIONS
+        if k != "alerts"
     ]
 
 
@@ -2091,7 +2098,7 @@ def promo_bar():
   <div class="pb-in">
     <span class="pb-badge">__ICO_BELL__ 会员</span>
     <span class="pb-text">价格提醒会员:不限规则条数 + 涨跌幅触发,品种触价后邮件通知</span>
-    <a class="pb-cta" href="./index.html#alerts">免费试用</a>
+    <a class="pb-cta" href="./alerts.html">免费试用</a>
     <a class="pb-cta" data-afdian="1" href="__AFDIAN_LINK__" target="_blank" rel="noopener">开通会员</a>
     <button class="pb-x" id="pbClose" type="button" aria-label="关闭公告">__ICO_CLOSE__</button>
   </div>
@@ -2649,77 +2656,8 @@ def page_index(data):
     sym_pills = "".join(
         f'<a class="sp" data-v="{esc(sv)}" title="点击选中/取消">{esc(sl)}</a>'
         for sv, sl in sym_pool)
-    # 备案合规:整块隐藏价格提醒/订阅板块,网站只做信息展示
-    alerts_block = "" if COMPLIANCE_MODE else f"""  <section class="section" id="alerts">
-    <div class="section-head">
-      <div><div class="lbl">PRICE ALERTS · 邮件提醒服务</div><h2>金市异动,第一时间知道</h2>
-        <p>覆盖 SGE 合约、国内期货、国际现货、股指与能源共 40+ 品种,每 30 分钟自动巡检。近 30 个交易日,黄金出现 <b style="color:var(--gold-2)">9 次</b>单日波动超 1.5%——每一次,都可以让邮件先告诉你。</p></div>
-    </div>
-
-    <div class="plan-cards">
-      <div class="plan-card featured">
-        <div class="pk">价格提醒会员 · 爱发电按月赞助</div>
-        <div class="pv">不限条数 <span style="font-size:13px;font-weight:500;color:var(--sub)">+ 价格触发 + 涨跌幅触发</span></div>
-        <ul>
-          <li>✓ 提醒规则不限条数</li>
-          <li>✓ 价格触发(高于 / 低于 / 等于) + 涨跌幅触发(单日涨超 / 跌超)</li>
-          <li>✓ 全部 40+ 品种，每 30 分钟自动巡检</li>
-          <li>✓ 触发后 30 分钟内邮件送达，当日同规则不重复发</li>
-          <li>✓ 爱发电付款后自动开通，到期自动失效，无需人工</li>
-        </ul>
-        <div class="hint" style="margin:0 0 12px">请先在下方「设置提醒规则」里填写接收邮箱，再点开通；邮箱会自动带入爱发电订单，付款后即自动生效。</div>
-        <a class="btn" data-afdian="1" href="{AFDIAN_LINK}" target="_blank" rel="noopener" style="width:100%">前往爱发电开通</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="steps-row">
-        <div class="sr-item"><b>① 设规则</b><span>选择品种与触发价格</span></div>
-        <div class="sr-item"><b>② 填邮箱</b><span>填写接收提醒的邮箱地址</span></div>
-        <div class="sr-item"><b>③ 等通知</b><span>每 30 分钟巡检,触发后邮件提醒</span></div>
-      </div>
-    </div>
-
-    <div class="card" id="alertForm">
-      <div class="card-head" style="margin-bottom:10px"><h3>设置提醒规则</h3>
-        <div class="chip-row"><span class="badge">{ico("clock",13)} 每 30 分钟巡检</span><span class="chip" id="quotaChip">会员不限条数</span></div></div>
-      <div class="alert-type" id="alertTypeBox">
-        <a class="on" data-t="price">🎯 价格触发</a>
-        <a data-t="pct">📈 涨跌幅触发</a>
-      </div>
-      <div class="sym-multi" id="alertSymBox" aria-label="选择品种(可多选)">{sym_pills}</div>
-      <div class="hint" style="margin:4px 2px">可多选品种;每个品种将分别建立提醒规则。</div>
-      <div class="alert-row" id="rowPrice">
-        <select id="alertDir" aria-label="提醒方向"><option value="above">≥ 高于</option><option value="below">≤ 低于</option><option value="equal">= 等于</option></select>
-        <input id="alertVal" type="number" step="0.01" placeholder="目标价格" aria-label="目标价格">
-      </div>
-      <div class="alert-row" id="rowPct" style="display:none">
-        <select id="pctDir" aria-label="涨跌方向"><option value="up">📈 单日涨幅超过</option><option value="down">📉 单日跌幅超过</option></select>
-        <input id="pctVal" type="number" step="0.1" placeholder="如 2 表示 2%" aria-label="涨跌幅">
-      </div>
-      <div class="alert-row">
-        <input id="mailAddr" type="email" placeholder="接收邮箱" aria-label="接收邮箱" style="flex:1 1 180px">
-        <button class="btn" id="mailSubmit" type="button">保存提醒</button>
-      </div>
-      <div class="hint" id="mailNote">邮箱仅用于发送提醒,不公开;当日同一规则重复触发不重复发送。</div>
-      <button class="btn ghost" id="copyQuote" type="button" style="margin-top:4px">{ico("copy",14)} 复制当前行情摘要</button>
-      <div style="margin-top:14px">
-        <div class="card-head" style="margin-bottom:8px"><h3 style="font-size:14px">我的提醒规则</h3><span class="chip" id="ruleCount">0 条</span></div>
-        <div id="ruleListBox" style="display:flex;flex-direction:column;gap:6px"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head" style="margin-bottom:10px"><h3>常见问题</h3></div>
-      <div class="faq-list">
-        <div class="faq"><b>Q:提醒规则怎么设置?</b><p>在下方选择品种、触发方向与价格,填写接收邮箱保存即可,无需注册账号。</p></div>
-        <div class="faq"><b>Q:邮件多久能送达?</b><p>行情每 30 分钟巡检一次,触发后 30 分钟内送达。</p></div>
-        <div class="faq"><b>Q:怎么开通、规则有上限吗?</b><p>价格提醒为会员功能，在爱发电按月赞助后自动开通，不限规则条数，并支持价格与涨跌幅两种触发。开通时请把接收提醒的邮箱填在下方表单中，系统会自动带入爱发电订单，付款后无需人工操作。</p></div>
-        <div class="faq"><b>Q:如何退订?</b><p>回复任意提醒邮件即可退订;或在本页删除对应规则。</p></div>
-        <div class="faq"><b>Q:数据准确吗?</b><p>行情来源于上海黄金交易所公开数据与国际市场公开报价,每 30 分钟更新;提醒仅为信息通知,不构成投资建议。</p></div>
-      </div>
-    </div>
-  </section>"""
+    # 价格提醒已独立为 alerts.html（见 page_alerts）
+    alerts_block = ""
 
     faq_html = "".join(
         f'<details><summary>{esc(f["q"])}</summary><div class="ans">{esc(f["a"])}</div></details>'
@@ -3512,6 +3450,7 @@ def sitemap_xml(lastmod):
         (SITE + "calendar.html", "weekly", "0.8"),
         (SITE + "news.html", "hourly", "0.8"),
         (SITE + "academy.html", "monthly", "0.7"),
+        (SITE + "alerts.html", "hourly", "0.8"),
         (SITE + "history.html", "daily", "0.7"),
         (SITE + "about.html", "monthly", "0.5"),
         (SITE + "privacy.html", "yearly", "0.3"),
@@ -3634,6 +3573,117 @@ def history_table_rows(hist, key, limit=30):
             "</tr>")
     return "".join(rows), len(days)
 
+
+def alerts_sections_html(data):
+    """价格提醒页正文:会员套餐 / 设置提醒表单 / 常见问题（原首页板块迁移）。"""
+    items = data.get("items") or []
+    sym_pool = []
+    for it in items:
+        sym_pool.append((it.get("symbol"), it.get("label") + " " + it.get("symbol")))
+    for k, nm in (("BRENT", "布伦特原油"), ("WTI", "WTI原油"), ("SC", "上海原油")):
+        sym_pool.append((k, nm))
+    for x in (data.get("extra") or {}).get("futures") or []:
+        sym_pool.append((x.get("code"), x.get("name")))
+    for x in (data.get("extra") or {}).get("indices") or []:
+        sym_pool.append((x.get("code"), x.get("name")))
+    for x in (data.get("extra") or {}).get("intl") or []:
+        sym_pool.append((x.get("code"), x.get("name")))
+    sym_pills = "".join(
+        '<a class="sp" data-v="{esc(sv)}" title="点击选中/取消">{esc(sl)}</a>'
+        for sv, sl in sym_pool)
+    return f'''  <section class="section" id="plans">
+<div class="section-head">
+  <div><div class="lbl">PRICE ALERTS · 邮件提醒服务</div><h2>金市异动,第一时间知道</h2>
+    <p>覆盖 SGE 合约、国内期货、国际现货、股指与能源共 40+ 品种,每 30 分钟自动巡检。近 30 个交易日,黄金出现 <b style="color:var(--gold-2)">9 次</b>单日波动超 1.5%——每一次,都可以让邮件先告诉你。</p></div>
+</div>
+
+<div class="plan-cards">
+  <div class="plan-card featured">
+    <div class="pk">价格提醒会员 · 爱发电按月赞助</div>
+    <div class="pv">不限条数 <span style="font-size:13px;font-weight:500;color:var(--sub)">+ 价格触发 + 涨跌幅触发</span></div>
+    <ul>
+      <li>✓ 提醒规则不限条数</li>
+      <li>✓ 价格触发(高于 / 低于 / 等于) + 涨跌幅触发(单日涨超 / 跌超)</li>
+      <li>✓ 全部 40+ 品种，每 30 分钟自动巡检</li>
+      <li>✓ 触发后 30 分钟内邮件送达，当日同规则不重复发</li>
+      <li>✓ 爱发电付款后自动开通，到期自动失效，无需人工</li>
+    </ul>
+    <div class="hint" style="margin:0 0 12px">请先在下方「设置提醒规则」里填写接收邮箱，再点开通；邮箱会自动带入爱发电订单，付款后即自动生效。</div>
+    <a class="btn" data-afdian="1" href="{AFDIAN_LINK}" target="_blank" rel="noopener" style="width:100%">前往爱发电开通</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="steps-row">
+    <div class="sr-item"><b>① 设规则</b><span>选择品种与触发价格</span></div>
+    <div class="sr-item"><b>② 填邮箱</b><span>填写接收提醒的邮箱地址</span></div>
+    <div class="sr-item"><b>③ 等通知</b><span>每 30 分钟巡检,触发后邮件提醒</span></div>
+  </div>
+</div>
+
+<div class="card" id="alertForm">
+  <div class="card-head" style="margin-bottom:10px"><h3>设置提醒规则</h3>
+    <div class="chip-row"><span class="badge">{ico("clock",13)} 每 30 分钟巡检</span><span class="chip" id="quotaChip">会员不限条数</span></div></div>
+  <div class="alert-type" id="alertTypeBox">
+    <a class="on" data-t="price">🎯 价格触发</a>
+    <a data-t="pct">📈 涨跌幅触发</a>
+  </div>
+  <div class="sym-multi" id="alertSymBox" aria-label="选择品种(可多选)">{sym_pills}</div>
+  <div class="hint" style="margin:4px 2px">可多选品种;每个品种将分别建立提醒规则。</div>
+  <div class="alert-row" id="rowPrice">
+    <select id="alertDir" aria-label="提醒方向"><option value="above">≥ 高于</option><option value="below">≤ 低于</option><option value="equal">= 等于</option></select>
+    <input id="alertVal" type="number" step="0.01" placeholder="目标价格" aria-label="目标价格">
+  </div>
+  <div class="alert-row" id="rowPct" style="display:none">
+    <select id="pctDir" aria-label="涨跌方向"><option value="up">📈 单日涨幅超过</option><option value="down">📉 单日跌幅超过</option></select>
+    <input id="pctVal" type="number" step="0.1" placeholder="如 2 表示 2%" aria-label="涨跌幅">
+  </div>
+  <div class="alert-row">
+    <input id="mailAddr" type="email" placeholder="接收邮箱" aria-label="接收邮箱" style="flex:1 1 180px">
+    <button class="btn" id="mailSubmit" type="button">保存提醒</button>
+  </div>
+  <div class="hint" id="mailNote">邮箱仅用于发送提醒,不公开;当日同一规则重复触发不重复发送。</div>
+  <button class="btn ghost" id="copyQuote" type="button" style="margin-top:4px">{ico("copy",14)} 复制当前行情摘要</button>
+  <div style="margin-top:14px">
+    <div class="card-head" style="margin-bottom:8px"><h3 style="font-size:14px">我的提醒规则</h3><span class="chip" id="ruleCount">0 条</span></div>
+    <div id="ruleListBox" style="display:flex;flex-direction:column;gap:6px"></div>
+  </div>
+</div>
+
+    <div class="card" id="faq">
+      <div class="card-head" style="margin-bottom:10px"><h3>常见问题</h3></div>
+  <div class="faq-list">
+    <div class="faq"><b>Q:提醒规则怎么设置?</b><p>在下方选择品种、触发方向与价格,填写接收邮箱保存即可,无需注册账号。</p></div>
+    <div class="faq"><b>Q:邮件多久能送达?</b><p>行情每 30 分钟巡检一次,触发后 30 分钟内送达。</p></div>
+    <div class="faq"><b>Q:怎么开通、规则有上限吗?</b><p>价格提醒为会员功能，在爱发电按月赞助后自动开通，不限规则条数，并支持价格与涨跌幅两种触发。开通时请把接收提醒的邮箱填在下方表单中，系统会自动带入爱发电订单，付款后无需人工操作。</p></div>
+    <div class="faq"><b>Q:如何退订?</b><p>回复任意提醒邮件即可退订;或在本页删除对应规则。</p></div>
+    <div class="faq"><b>Q:数据准确吗?</b><p>行情来源于上海黄金交易所公开数据与国际市场公开报价,每 30 分钟更新;提醒仅为信息通知,不构成投资建议。</p></div>
+  </div>
+</div>
+  </section>'''
+
+
+def page_alerts(data):
+    """价格提醒独立页:金市异动第一时间知道（爱发电会员 + 邮件提醒）。"""
+    head = head_html(
+        "价格提醒 - 金市异动第一时间知道(邮件通知) - 金衡网",
+        "金衡网价格提醒会员:覆盖 SGE 合约、国内期货、国际现货、股指与能源 40+ 品种,价格与涨跌幅双触发,每 30 分钟巡检,邮件送达。爱发电按月赞助,自动开通。",
+        SITE + "alerts.html")
+    body = f"""{promo_bar()}
+{topbar_html(data)}
+{ticker_html(data)}
+{nav_html("alerts")}
+{subnav_html("alerts")}
+<div class="wrap"><div class="portal">{side_left("alerts")}<div class="portal-main">
+{alerts_sections_html(data)}
+</div>{side_right(data)}</div></div>
+{footer_html()}
+<script id="app-data" type="application/json">{json.dumps({"alert_mail": ALERT_MAIL}, ensure_ascii=False)}</script>
+<script src="./ads.js"></script>
+<script src="./common.js?v={TS}"></script>
+<script src="./app.js?v={TS}"></script>
+</body></html>"""
+    return head + body
 
 def page_history(data, hist):
     # 数据回填:KL.AU0(沪金主力约 250 根真实日线)+ KL.XAU(伦敦金)为基底,逐时累积覆盖最新几天
@@ -4541,6 +4591,8 @@ def main():
         (os.path.join(DOCS, "privacy.html"), page_privacy(data)),
         (os.path.join(DOCS, "history.html"), page_history(data, hist)),
     ]
+    if not COMPLIANCE_MODE:
+        pages.append((os.path.join(DOCS, "alerts.html"), page_alerts(data)))
     # 品种详情页(34 页,每品种一个独立 URL)
     quote_pages = 0
     for qd in QUOTE_DEFS:
