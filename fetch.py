@@ -267,7 +267,18 @@ def fetch_brands_real():
         brands, date, gold_price = [], "", None
         for r in rows:
             cells = [c.strip() for c in re.findall(r"<t[dh][^>]*>([^<]*)</t[dh]>", r) if c.strip()]
-            if len(cells) >= 6 and cells[1] == "黄金价格":
+            if not cells:
+                continue
+            # 新版表(2026-12-25 起): 品牌 | 品种(黄金饰品) | 今日价格 | 较昨日涨跌 | 更新日期
+            if len(cells) >= 5 and ("饰品" in cells[1] or "黄金" in cells[1]) and "元/克" in cells[2]:
+                m = re.search(r"(\d+(?:\.\d+)?)", cells[2])
+                if cells[0] and m:
+                    brands.append({"name": cells[0], "price": float(m.group(1)),
+                                   "platinum": None, "date": cells[4]})
+                    if not date:
+                        date = cells[4]
+            # 旧版表: 品牌 | 黄金价格 | 今日价格 | 较昨日 | 铂金 | 日期
+            elif len(cells) >= 6 and cells[1] == "黄金价格":
                 name = cells[0]
                 m = re.search(r"(\d+(?:\.\d+)?)", cells[2])
                 pt = re.search(r"(\d+(?:\.\d+)?)", cells[4]) if len(cells) > 4 else None
@@ -275,9 +286,10 @@ def fetch_brands_real():
                     brands.append({"name": name, "price": float(m.group(1)),
                                    "platinum": float(pt.group(1)) if pt else None,
                                    "date": cells[5] if len(cells) > 5 else ""})
-                if brands and not date:
-                    date = brands[-1]["date"]
-            elif len(cells) >= 3 and "元/克" in cells[1] and gold_price is None and cells[0].endswith("元/克"):
+                    if not date:
+                        date = brands[-1]["date"]
+            # 基准金价行: 例如 757.0元/克
+            elif cells[0].endswith("元/克") and gold_price is None:
                 try:
                     gold_price = float(re.search(r"(\d+(?:\.\d+)?)", cells[0]).group(1))
                 except Exception:
