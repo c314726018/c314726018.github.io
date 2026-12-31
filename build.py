@@ -2557,6 +2557,13 @@ def page_index(data):
                 f'<td class="num strong">{fmt(_rb.get("price"))}</td>'
                 f'<td colspan="3" class="unit">{esc(_rb.get("date") or "")} 报价</td>'
                 f'<td class="num">{_pt_txt}</td></tr>')
+        elif _real_mode:
+            # 实价模式但源站暂无该品牌报价:占位,不混用估算值
+            brand_rows += (
+                f'<tr><td class="lbl">{esc(_b.get("name"))}</td>'
+                f'<td class="num">—</td>'
+                f'<td colspan="3" class="unit">今日暂无报价</td>'
+                f'<td class="num">—</td></tr>')
         else:
             _rec = _au_base_price - _bb if _au_base_price else None
             _bar_b = _au_base_price + (BRANDS.get("gold_bar_premium") or 22) if _au_base_price else None
