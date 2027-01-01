@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01 08:05:08",
+  "generated_at": "2027-01-01 08:10:34",
   "source": "上海黄金交易所 (SGE) · 国际现货贵金属 · 美元兑人民币 · 新浪财经 · 华尔街见闻",
   "live": 9,
   "stale_symbols": [],
@@ -15781,10 +15781,10 @@
   },
   "intl": {
     "xau_usd": 3577.63,
-    "usd_cny": 6.6754,
-    "intl_cny_per_g": 767.83,
+    "usd_cny": 6.6763,
+    "intl_cny_per_g": 767.93,
     "sge_cny_per_g": 768.3,
-    "premium_pct": 0.06,
+    "premium_pct": 0.05,
     "metals": {
       "gold": {
         "name": "黄金",
@@ -15792,9 +15792,9 @@
         "intl_symbol": "XAU/USD",
         "unit": "元/克",
         "intl_usd": 3577.63,
-        "intl_cny": 767.83,
+        "intl_cny": 767.93,
         "sge": 768.3,
-        "premium_pct": 0.06
+        "premium_pct": 0.05
       },
       "silver": {
         "name": "白银",
@@ -15802,9 +15802,9 @@
         "intl_symbol": "XAG/USD",
         "unit": "元/千克",
         "intl_usd": 42.26,
-        "intl_cny": 9070.13,
+        "intl_cny": 9071.35,
         "sge": 10170.0,
-        "premium_pct": 12.13
+        "premium_pct": 12.11
       },
       "platinum": {
         "name": "铂金",
@@ -15812,9 +15812,9 @@
         "intl_symbol": "XPT/USD",
         "unit": "元/克",
         "intl_usd": 1454.53,
-        "intl_cny": 312.17,
+        "intl_cny": 312.21,
         "sge": 352.2,
-        "premium_pct": 12.82
+        "premium_pct": 12.81
       },
       "palladium": {
         "name": "钯金",
@@ -15822,7 +15822,7 @@
         "intl_symbol": "XPD/USD",
         "unit": "元/克",
         "intl_usd": 952.0,
-        "intl_cny": 204.32,
+        "intl_cny": 204.34,
         "sge": null,
         "premium_pct": null
       }
@@ -15932,78 +15932,78 @@
       "code": "USD",
       "name": "美元",
       "unit": 1,
-      "cny": 6.6754,
-      "per_cny": 0.149804
+      "cny": 6.6763,
+      "per_cny": 0.149784
     },
     {
       "code": "EUR",
       "name": "欧元",
       "unit": 1,
-      "cny": 7.0781,
-      "per_cny": 0.141281
+      "cny": 7.0583,
+      "per_cny": 0.141678
     },
     {
       "code": "JPY",
       "name": "日元",
       "unit": 100,
-      "cny": 4.1089,
-      "per_cny": 24.3373
+      "cny": 4.1025,
+      "per_cny": 24.3755
     },
     {
       "code": "GBP",
       "name": "英镑",
       "unit": 1,
-      "cny": 8.4835,
-      "per_cny": 0.117877
+      "cny": 8.4754,
+      "per_cny": 0.117989
     },
     {
       "code": "HKD",
       "name": "港币",
       "unit": 1,
       "cny": 0.8513,
-      "per_cny": 1.174616
+      "per_cny": 1.174727
     },
     {
       "code": "KRW",
       "name": "韩元",
       "unit": 100,
-      "cny": 0.5004,
-      "per_cny": 199.8209
+      "cny": 0.5021,
+      "per_cny": 199.1623
     },
     {
       "code": "AUD",
       "name": "澳元",
       "unit": 1,
-      "cny": 4.3213,
-      "per_cny": 0.231412
+      "cny": 4.3259,
+      "per_cny": 0.231167
     },
     {
       "code": "SGD",
       "name": "新加坡元",
       "unit": 1,
-      "cny": 5.1264,
-      "per_cny": 0.195068
+      "cny": 5.1229,
+      "per_cny": 0.195201
     },
     {
       "code": "CHF",
       "name": "瑞士法郎",
       "unit": 1,
-      "cny": 7.6857,
-      "per_cny": 0.130111
+      "cny": 7.6522,
+      "per_cny": 0.130681
     },
     {
       "code": "CAD",
       "name": "加元",
       "unit": 1,
-      "cny": 4.6296,
-      "per_cny": 0.216002
+      "cny": 4.623,
+      "per_cny": 0.216311
     },
     {
       "code": "THB",
       "name": "泰铢",
       "unit": 100,
-      "cny": 19.6367,
-      "per_cny": 5.0925
+      "cny": 19.5955,
+      "per_cny": 5.1032
     }
   ],
   "news": [
@@ -18208,8 +18208,8 @@
   ],
   "daily_report": {
     "date": "2027-01-01",
-    "generated_at": "2027-01-01 08:05",
-    "body": "【行情回顾】\n- Au99.99 报 768.3 元/克(—0.00%),今开 760.0,最高 770.0,最低 753.0\n- 国际现货黄金 3577.63 美元/盎司;USD/CNY 6.6754;折算约 767.8 元/克\n\n【技术面】\n- 沪金主力 RSI(14)=35.6,中性区(30-70)\n- MA5=775.2 / MA20=791.0,价格跌破 MA20\n\n【资金与溢价】\n- 国内溢价 +0.06%(境内偏贵)\n- 金油比 39.7(1 盎司黄金可兑布伦特桶数)\n\n【明日关注】\n- 关注美联储官员表态与美债收益率;议息日前后波动放大\n- 夜盘 20:00 开盘,注意伦敦金隔夜动向"
+    "generated_at": "2027-01-01 08:10",
+    "body": "【行情回顾】\n- Au99.99 报 768.3 元/克(—0.00%),今开 760.0,最高 770.0,最低 753.0\n- 国际现货黄金 3577.63 美元/盎司;USD/CNY 6.6763;折算约 767.9 元/克\n\n【技术面】\n- 沪金主力 RSI(14)=35.6,中性区(30-70)\n- MA5=775.2 / MA20=791.0,价格跌破 MA20\n\n【资金与溢价】\n- 国内溢价 +0.05%(境内偏贵)\n- 金油比 39.7(1 盎司黄金可兑布伦特桶数)\n\n【明日关注】\n- 关注美联储官员表态与美债收益率;议息日前后波动放大\n- 夜盘 20:00 开盘,注意伦敦金隔夜动向"
   },
   "brands_real": {
     "brands": [
